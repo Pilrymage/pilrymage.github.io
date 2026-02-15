@@ -1,4 +1,4 @@
-baseURL = 'https://pilrymage.github.io/blog/'
+baseURL = 'https://pilrymage.github.io'
 languageCode = 'en-us'
 title = 'Ars Nova'
 theme = 'sublime'
@@ -8,6 +8,8 @@ hasCJKLanguage = true
 #     path = "github.com/adityatelange/hugo-PaperMod"
 [markup.highlight]
   codeFences = true
+  lineNos = true
+  lineNumbersInTable = true
 [markup.goldmark.renderer]
   unsafe = true
 [markup.goldmark.extensions.passthrough]

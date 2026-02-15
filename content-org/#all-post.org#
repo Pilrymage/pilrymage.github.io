@@ -1,0 +1,1820 @@
+#+hugo_base_dir: ../
+#+macro: sn @@hugo:{{< sidenote >}}@@ $1 @@hugo:{{< /sidenote >}}@@
+#+macro: ru @@html:<ruby>$1<rt>$2</rt></ruby>@@
+#+macro: bb @@html:<span style="background-color: black">$1</span>@@
+
+* DONE About me                
+CLOSED: [2025-08-19 Tue 21:35]
+:PROPERTIES:
+:EXPORT_HUGO_SECTION: /
+:EXPORT_FILE_NAME: about
+:END:
+
+4chan user, old school player, child educator and a man doing hacker.
+Studying Master program in Cyberspace Security from [[https://en.wikipedia.org/wiki/Jinan_University][Jinan University]].
+Proud of my jack of all trades, surely master of none but still proud.
+
+** Professional Skill
+- /Maybe make things with AI/ category
+  + Programming: Python, javascript
+  + Software: Emacs, Latex
+- /"Skill issue"/ category
+  + Programming: C, C++, bash, Lisp
+  + Software: Docker, Git
+- /Learn X in Y minutes/ category
+  + Programming: Java, Go, Rust
+  + Framework: React
+
+Other techs I've learned:
+- GNU/Linux Distro, install and usage.
+  *InstallGentoo* for 3 times and do LFS walkthrough one time.
+  Also has experience with FreeBSD and Hackintosh, etc.
+  Obsessed with notebook /All in One/ in my college life.
+- Vim and Emacs, the God of Editor and the Editor of God.
+  I use them for writing org mode, also this blog.
+- PL Theory and Proof Assistant. AKA Lean4.
+- Music Production.
+- Private Tracker.
+** Hobbyist 
+- Language
+  + *Mandarin* (Native Speaker); 
+    Output Simplified Chinese, Can read Traditional Chinese fluently;
+    *Cantonese* (Just for fun).
+  + *English* (B2+ by passing [[https://en.wikipedia.org/wiki/College_English_Test][CET-6]] with 570 point), also watch English TV operas.
+  + *Japanese* (+B2 by passing [[https://en.wikipedia.org/wiki/Japanese-Language_Proficiency_Test][JLPT N1]]+ B1 by N1 89 points which still failed :-( )
+  + Learning French, Korean and Russian, still at alphabet. Seriously it takes time and effort.
+- Another major course
+  + *Medical*: anatomy
+  + *Law*: legal theory
+#  + *Finance*:
+- Entertainment
+
+** Battlestation Now
+- *Dell G15* with RTX 3060 Laptop, *Windows 10 IoT LTSC*.
+  Connected with 27-inch *4K monitor*, KEMOVE K61 *mechanical keyboard*,
+  and *XBox Controller* for gaming.
+
+  Still a desktop is preferred, so that my 16TB HDD can directly put in.
+  (2025.8.20)
+    
+* DONE 搜索
+CLOSED: [2025-08-24 Sun 17:25]
+:PROPERTIES:
+:EXPORT_HUGO_SECTION: /
+:EXPORT_FILE_NAME: search
+:END:
+
+#+begin_src toml :front_matter_extra t
+  layout = "search"
+  summary = "search"
+  placeholder = "进行搜索……"
+#+end_src
+
+* DONE 文章归档
+CLOSED: [2025-10-29 Wed 21:00]
+:PROPERTIES:
+:EXPORT_FILE_NAME: _index
+:END:
+
+* TODO Template
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+* DONE “九大艺术”
+CLOSED: [2025-08-24 Sun 17:25]
+:PROPERTIES:
+:EXPORT_HUGO_SECTION: /reviews
+:EXPORT_FILE_NAME: _index.md
+:END:
+
+* DONE 男性秃头，发质细软塌的对策                                        :med:
+CLOSED: [2025-08-19 Tue 21:41]
+:PROPERTIES:
+:EXPORT_FILE_NAME: balding
+:END:
+#+begin_quote
+理性讨论，文章内容不代表本人（
+#+end_quote
+** 引子
+男生发型不好，可以剪可以染烫，但是头发没了就真的没办法了。不重视发型是大多国男的缺憾之一。
+如果头发打湿后肉眼可见头皮，则头发肯定是太过细软了，是脱发的前兆。
+细软发质本就显得头发稀少，根本留不了发型，脱发后更是对二十岁的人打击甚大。
+
+发质细软乃至秃顶，细软可能是发质天生如此，
+也可能是头发毛囊逐渐退化而闭合，生发的能力越来越弱。
+毛囊闭合是不可逆的，这种情况只好植发。
+而更多人正是在出现脱发时才注意到要保护头发，可惜为时已晚。
+
+目前证明有效的制止脱发，主要靠三样：
+- 药片：非那雄胺(Finasteride)，或是度他雄胺(Dutasteride)
+- 洗剂：米那地尔
+- 洗发水：酮康唑
+
+** 非那雄胺·度他雄胺
+
+#+begin_quote
+雄激素性脱发[1]（androgenetic alopecia，AGA）[2]俗称早秃[3]，旧时误称脂溢性脱发，
+是前额上部或头顶部头发逐渐稀少，最后头皮光滑或有少许细毛，有时合并皮脂溢出，多见于男性。 
+#+end_quote
+
+非那雄胺的原理是，压制双氢睾酮（DHT）的生成，减少其对毛囊的作用。
+男性更易脱发，关键在于睾酮部分地(10%)转化为 DHT，
+而 DHT 主要起到第二性征发育的作用，过了青春期后只能产生让人毛囊收缩消失的后果。
+非那雄胺是一种 5-alpha 还原酶(5ar)抑制剂，通过阻止 5-alpha 还原酶将睾酮转化为 DHT 实现减缓雄脱。
+男性更易脱发，关键在于睾酮部分地(10%)转化为 DHT，
+而 DHT 主要起到第二性征发育的作用，过了青春期后只能产生让人毛囊收缩消失的后果。
+非那雄胺是一种 5-alpha 还原酶(5ar)抑制剂，通过阻止 5-alpha 还原酶将睾酮转化为 DHT 实现减缓雄脱。
+由此，非那雄胺更多是阻止继续掉发，或许能稍微恢复一点头发，也有些人的生发效果很好。
+
+5ar 抑制剂对剂量不敏感，0.2mg 用量可以减少 68% 的 DHT， 5mg 用量可以减少 72% 的 DHT。
+5ar 抑制剂对剂量不敏感，0.2mg 用量可以减少 68% 的 DHT， 5mg 用量可以减少 72% 的 DHT。
+度他雄胺的效果更强，0.5mg 用量可以减少 95% 的 DHT，但是会更贵一些。
+度他雄胺的半衰期为 8 小时，每天吃一片，疗程三个月。
+度他雄胺的半衰期为 8 小时，每天吃一片，疗程三个月。
+
+非那雄胺长期用于治疗前列腺增生，对人的副作用与效果已经被研究得很明白了，
+我的外公也吃非那雄胺，他是治前列腺不行，老人漏尿的。
+但有 1-2%的可能性会导致 ED。说实话对于
+可以通过减少摄入药物等来避免。保法止 1mg 足以起到防脱发作用。
+但有 1-2%的可能性会导致 ED。说实话对于
+可以通过减少摄入药物等来避免。保法止 1mg 足以起到防脱发作用。
+
+** 米那地尔
+米那地尔(Minoxidil)通过打开钾离子通道，扩张头顶毛囊血管从而刺激毛发生长期。
+米那地尔配合非那雄胺来恢复头发，在脱发早期（NW2 期之前）最有效果。
+米那地尔配合非那雄胺来恢复头发，在脱发早期（NW2 期之前）最有效果。
+
+** 酮康唑
+
+** 雌激素
+
+抗雄激素：螺内酯(spirolactone) 通过抑止睾酮，从而抑止 DHT。
+抗雄激素：螺内酯(spirolactone) 通过抑止睾酮，从而抑止 DHT。
+雌激素：戊酸雌二醇，用于补充雌激素，防止性激素紊乱。
+
+注意这些药用于男性转女性的激素替代疗法，比 5ar 抑制剂更加容易导致性功能问题。
+注意这些药用于男性转女性的激素替代疗法，比 5ar 抑制剂更加容易导致性功能问题。
+但是，的确有人为了有女性一样的发质而吃抗雄激素与雌激素。
+* DONE Windows 资源汇总                                                :windows:
+CLOSED: [2025-08-19 Tue 21:45]
+:PROPERTIES:
+:EXPORT_FILE_NAME: windows
+:END:
+** Windows / Office 激活
+打开 Windows Powershell 然后执行：
+: irm https://get.activated.win | iex
+使用 HWID 激活 Windows，使用 Ohook 激活 Office。
+
+** 下载 Windows/Office
+:PROPERTIES:
+:ID:       6c998a2d-4e94-4d8d-b435-5cd02c9001bb
+:END:
+*Win10 Enterprise IoT LTSC 2021* is all you need.
+- 🉑安全更新到 2032 年，让微软多修几年 Win11。\\
+  对比：企业 LTSC 版支持到 2027 年，企业物联网 LTSC 版又多五年支持
+- 🉑安全更新到 2032 年，让微软多修几年 Win11。\\
+  对比：企业 LTSC 版支持到 2027 年，企业物联网 LTSC 版又多五年支持
+- 没有多余应用，等同于精简版；\\
+  预安装 Edge 浏览器和 Win32 系统应用。
+- 与 LTSC 在二进制水平上完全相同，除了没有 MS Store。\\
+  下载 MS Store： ~wsreset -i~ 。
+  预安装 Edge 浏览器和 Win32 系统应用。
+- 与 LTSC 在二进制水平上完全相同，除了没有 MS Store。\\
+  下载 MS Store： ~wsreset -i~ 。
+  或者，安装 ~winget~ 和 ~scoop~ 管理一切。
+- 可手动安装安全更新
+  
+*Win11 Enterprise IoT LTSC 2024*
+- 与 Win10 IoT LTSC 很像
+- 使用 React Native 重写 UI (???)
+- 这个 *Intel 12 代以上的大小核调度* 是不是非要不可，然后可以考虑这一版
+- 否则就等着 IoT LTSC 2027 吧
+
+
+其他 Win10/Win11 家庭版/专业版/教育版/企业版/企业版 IoT
+- 预安装 Edge, Win32 系统应用，MS Store，OneDrive, 天气，电影，音乐，Candy Crush，等等
+其他 Win10/Win11 家庭版/专业版/教育版/企业版/企业版 IoT
+- 预安装 Edge, Win32 系统应用，MS Store，OneDrive, 天气，电影，音乐，Candy Crush，等等
+- 特性更新时自动更新应用
+- 仅 1.5~3 年支持
+- 仅 1.5~3 年支持
+- 强制更新
+
+
+Office 版本
+#+begin_example
+Microsoft 365 优于 Office 2024，因为它包含只有 365 才提供的以下功能。
+- PowerPoint 中的设计器
+- Word 中的 Microsoft 编辑器
+- Excel 中的最新公式
+- 高级字体和图标
+- 辅助功能增强
+Microsoft 365 会定期接收更新，所有应用程序都会获得新功能和改进。相比之下，Office 2024 仅接收安全更新，没有新增功能。
+  -- Massgrave
+#+end_example
+
+下载地址：[[https://massgrave.dev/genuine-installation-media][Download Windows / Office | MAS]] 
+** Windows 软件管理 in 2025
+:PROPERTIES:
+:ID:       d00ec9c7-4391-4ec4-8bcb-a510fa70668e
+:END:
+从 WinXP 时野蛮生长的软件安装，
+目前已经产生了安装速度、安全来源与可复现构建等多方面的困扰。
+Linux 比 Windows 好就好在有一个包管理器，
+而坑也就坑在不同发行版都有自己的包管理器。
+好在现在 Windows 的可用包管理器与 Win10 和 Powershell 结合得很好，
+
+- [[https://chocolatey.org/][Chocolatey]] 是 Windows 的经典软件包管理器。您可以在其中找到所有需要的东西。
+- [[https://chocolatey.org/][Chocolatey]] 是 Windows 的经典软件包管理器。您可以在其中找到所有需要的东西。
+- [[https://scoop.sh/][Scoop]] 包含不知名但有用的实用程序和其它有趣软件包的重要存储库。
+- [[https://github.com/microsoft/winget-cli][Winget]] 是微软的官方软件包管理器。拥有知名的、经过验证的众多软件包。
+
+[[https://github.com/marticliment/UniGetUI][UniGetUI]]则是包管理器的 UI 界面，个人感觉等于把包管理器大一统了……
+
+[[file:img/2025-05-08_17-02-45_screenshot.png]]
+
+建议 UniGetUI 多用吧。
+** Windows 软件推荐
+** Office 教程
+很多 Office 的知识点是面向计算机二级的；
+非科班的玩不来电脑，计算机科班的又不考计算机二级。
+但是计算级二级水平的 Office 知识对计算机科班而言同样必要，
+这样至少不会因为玩不来 Word 排版而选择梭哈 \(\LaTeX\) ，
+反过来歧视 Word 怎样地劳心费力，不如 \(\LaTeX\) 一根。
+
+推荐（付费视频）教程：[[https://space.bilibili.com/18211708/pugv?defaultTab=cheese][向天歌的PPT/Excel/Word大神上分攻略]]。\\
+配套电子书教材：PPT 之光/Excel 之光/Word 之光。
+配套电子书教材：PPT 之光/Excel 之光/Word 之光。
+: 我曾拜读过 Oeasy 老师的教程，现在就感觉这玩意还是太老了且缺乏体系，
+: 拿出来个系统是 Windows Vista，Office 2007。
+: 虽然我也曾认为 Office 2003 是 Golden Standard，
+: 可能只是因为与 WinXP 和华军软件园更搭配。
+
+举例如 Word 教程的一些我认为有必要学习的知识点：
+- *样式* 作为结构化排版的基础
+- *尾注* ， *页眉页脚* ， *表格* 都是写作论文的细节
+- *查找与替换* ，大家都很熟悉正则表达式吧，Word 也有这种东西
+- *邮件合并* 虽然听上去很没用，但也是计算机二级的考点，还有一些妙用
+* TODO Emacs, Hugo, Codex：2025 年搭建个人博客的三位一体        :emacs:hugo:ai:
+:PROPERTIES:
+:EXPORT_FILE_NAME: blog-the-fastman-way
+:END:
+#+begin_quote
+我看 Emacs-Hugo + Codex 搞得不错，静态网页生态极大丰富，迁移困难基本消灭，网站风格、程序员审美也受重视，
+如果加上我的雄文，这就是我理想中的博客站点^{[21]}。
+#+end_quote
+我大一大二(2021 年)时就开始研究搭建个人博客与 md，
+当时使用基于 Hexo 的博客工具，连命令行与 npm 都玩不转，部署起来十分痛苦。
+我大一大二(2021 年)时就开始研究搭建个人博客与 md，
+当时使用基于 Hexo 的博客工具，连命令行与 npm 都玩不转，部署起来十分痛苦。
+现在过了四年，略通一点博客的搭建思路，分享出来，让更多人不走弯路。
+
+1. *这篇文章的目标用户？*
+
+   主要是面向 Emacs 用户的一套搭建博客的技术栈—— Emacs 是在程序员中具有独特生态位的纯文本编辑器。
+   对于没有 Emacs 经验的读者，也可以阅读其中有关纯文本的讨论，然后使用 VSCode 或其他 Markdown 编辑器。
+
+2. *阅读方式*
+
+   本文各部分没有很大关联，不需要按顺序阅读。对于在 Windows 上写博客的初学者，推荐阅读“基础”部分，
+   了解博客工具如何通过命令行运作。
+
+** 基础：Markdown，命令行，git，以及 VSCode
+*** Markdown：最流行的纯文本格式
+*** Windows 命令行解说
+#+begin_quote
+Linux 用户注释：这一段的“命令行”不止于 cmd.exe，相当于 shell 的中文名，两者可以通用。
+实际上解释的是如何切换到 powershell 并准备好包管理器 scoop，从而下载 Hugo。
+#+end_quote
+1. 打开 powershell：在这一步后你应该看到
+   : Windows PowerShell
+   : Copyright (C) Microsoft Corporation. All rights reserved.
+   : 
+   : Try the new cross-platform PowerShell https://aka.ms/pscore6
+   :
+   : PS C:\Users\pilrymage>
+   搜索框或 Win+R 键调出。
+2. 下载 scoop。如[[https://scoop.sh/][官网]]所说
+   #+begin_src powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+Invoke-RestMethod -Uri https://get.scoop.sh | Invoke-Expression
+   #+end_src
+** Emacs-Orgmode：纯文本输出
+
+** Hugo：最快的静态网页生成器
+** GPT Codex：个人主题定制
+Codex 等寫代碼的 AI 應該相當擅長前端。尤其是，它讀過的博客代碼應該比我們看得多得多。
+Codex 等寫代碼的 AI 應該相當擅長前端。尤其是，它讀過的博客代碼應該比我們看得多得多。
+發揮一點樸素的美感，給自己的前端寫箇個人主題吧！這比 Wordpress 的拖標籤爽快多了。
+** GitHub：部署托管个人网页
+* TODO Google Calendar + Thunderbird：大學生課表與工作安排入門
+:PROPERTIES:
+:EXPORT_FILE_NAME: calendar-tutorial
+:END:
+* TODO 信息熵的藝術：個人 RSS 閱讀工具基礎建設
+@@hugo:<{{< topic-header kind="game" label="游戏测评" title="评分与结论" summary="本文评测对象为……" icon="🎮" >}}@@
+* TODO 給我一個買 mp3、遊戲機、電子書和手柄的理由（手機不好玩嗎？）
+:PROPERTIES:
+:EXPORT_FILE_NAME: buying-advice
+:END:
+#+begin_src toml :front_matter_extra t
+  date = 2025-01-01 # 评分时间
+  genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src 
+
+** 專器專用
+** 買 mp3
+** 買 mp3
+超出預期的體驗：
+- 音量的調節粒度更細
+- 支持 flac 無損音頻，相比於套殼解碼器只能播放 mp3。
+- 支持 flac 無損音頻，相比於套殼解碼器只能播放 mp3。
+- 更實在的機械按鍵，不用看屏幕操作
+** 買手柄
+** 觀望遊戲機與電子書
+
+* TODO chezmoi：全平臺配置文件管理                             :linux:windows:
+:PROPERTIES:
+:EXPORT_FILE_NAME: chezmoi-dotfile
+:END:
+#+begin_src toml :front_matter_extra t
+  date = 2025-11-06 # 评分时间
+  # genres = ["historical"]
+  recommended = false
+  kicker = "Configure once, run anywhere"
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+
+#+begin_quote
+把自己的 .emacs.d 搞丟的人，以後再也用不了 Emacs 了。
+不要學這種人
+#+end_quote
+
+能夠以 Linux 作爲桌面系統的系統管理員們，手上一定少不了一套高度定制化的 Linux 配置。
+但是對於發行版愛好者，弄壞系統并重裝各種版本的系統又時常發生（Archlinux：在想我的事？）。
+因而必須想辦法管理這些配置以方便系統遷移，也是 Linux 運維的基本操作。
+
+首先想到的當然是對純文本配置用 ~git~ 管理了吧，用一整個配置倉庫來管理。
+然而 Linux 配置的特色便是各有各的放法，比如 XDG 規定放在 ~$HOME/.config/<name>~ 下面，
+而 ~.bashrc~ ， ~.profile~ 等又是簡單放在 ~$HOME~ 下面。
+還有如 ~.emacs.d/~ 或放在 ~/etc~ 下面的系統配置。
+也有人想到用 ~git~ 的高階操作，可以讓倉庫添加文件而不必在倉庫的子目錄之內。
+但是這還是相當的不穩健——我感覺我 ~git branch~ 都沒用明白呢，到時後忘了指令該怎麼辦。
+
+升級版的配置方法是使用 [[https://www.gnu.org/software/stow/][GNU Stow]]，實質上是生成并管理符號鏈接的工具。
+一個相當無腦的用法是 ~cd ~/dotfile && stow .~ ，
+可以在家目錄下生成軟鏈接，指向配置文件與目錄。
+而你所需要的，只是 ~~/dotfile/.config~ ， ~~/dotfile/.emacs.d~ ，等等。
+然而還是有些缺陷：基於 Linux 符號鏈接的程序可能無法在 Windows 上面使用。
+但是有時也會需要在 Windows 上使用配置，比如 Rime 中州韻/小狼毫。
+
+~chezmoi~ 可以解决各平臺的配置文件問題。
+它真正地把 ~git~ 倉庫容納其中，倉庫中跟蹤的各文件情況對 ~chezmoi~ 可見，
+你可以使用 ~chezmoi~ 命令與配置倉庫交互，添加編寫好的配置文件。
+同時， ~chezmoi~ 支持 go 語言的模板，從而區分不同系統上的配置，其內部情況則封裝到 ~chezmoi~ 的倉庫裏。
+* TODO 真·自我提升與成長的網課及學習資源
+:PROPERTIES:
+:EXPORT_FILE_NAME: essential-e-learning
+:END:
+#+begin_src toml :front_matter_extra t
+  date = 2025-11-06 # 评分时间
+  # genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+
+** 核心渠道：書與網課
+** 數理基礎（理科生並感）
+** 計算機
+** 經濟學/金融
+** 法律
+** 文史哲
+** 音樂美術
+* TODO 永遠爲你的學習準備第二本教材
+:PROPERTIES:
+:EXPORT_FILE_NAME: do-read-while
+:END:
+#+begin_src toml :front_matter_extra t
+  date = 2025-11-09 # 评分时间
+  # genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+
+
+一本教材，或一套課程，含作者對一個領域的知識體系的思考。
+最被推崇的教材就更加地展現出作者的奇思妙想，按照學數學的來說即是 *高觀點* ，一下就能給你點清楚知識的關聯。
+同一個領域，不同的人就有不同的視點，所提供的體系的組織思路也不一樣。
+
+
+對於一些教學方法成熟的領域（比如高等數學），或許已經有了相對固定的學習路徑：
+先學初等函數和極限，然後入門一元微積分，再擴充到多元微積分，諸如此類。
+然而不同的教材有不同的着重點與不同的思路，仍然能讓你對高等數學大爲改觀，
+哪怕你只是知道數學系學的是進階的 *數學分析* ，都能讓你十分受用。
+
+- 《托馬斯微積分》就强調手算與大量物理學/生活實例，從頭算幾次三維曲面上的通量，就不會對抽象的數學畏難；
+  此書還大篇幅補充了初等函數的運算規則，讓高中生也能自學微積分。
+- 《數學分析原理》（Walter Rudin）則站在數學分析的高度，刻意只講分析與推導，弱化計算，
+  能夠快速培養對純數學的洞察力（insight），正與數學研究需要快速趕上研究前沿的需求相合（Yau 並感）。
+  #+begin_quote
+但是弱化計算使得此書不利於數學專業做題，建議配套數學分析習題集
+  #+end_quote 
+- 《流形上的分析》（Munkres）則直接提醒你建構實數系的本質是點集拓撲，而多元微積分的本質是流形上的積分。
+  這便是重新學習微積分的第三本書。
+
+# 醫學生的重復學習：
+# 兩個課程是如何
+
+1. 最推薦的教材首先得是行業內一致認可的經典之作，因爲人生苦短，市面上百分之九十的書都不必看。
+
+   這包括絕大部分中文作者的書——除了馬院和漢語言之外，想要取經還是得到西天，去讀老牌英美院校教學法滲透得最完整的教材。
+
+2. 你應能夠深刻地認同作者的教學邏輯，如果你不喜歡就拉倒，換一本書讀。
+
+   因爲人的興趣總是推進學習的動力，但是百分之十的經典著作也很多，成熟領域從舊到新至少有五六本書都能達到相同的目的，不如選一本讓自己開心的。
+
+3. 圖書之間知識點的關聯性與互補能力。
+
+   最直觀地，面向讀者水平不同，教材也能分出“XXX 101”“XXX Second class”“Advanced XXX”等等種類。
+   又或者是教材側重點不同，譬如同樣是和弦，流行、古典和爵士的樂理因爲演奏的音樂不同就能做出新的解釋。
+
+讀五六本書，讀得稍深一點，直到卡頓的地方，則切換到另一本書。
+然後，找到你比較喜歡的兩本書，深入閱讀全本。
+現在，AI 聊天也相當好用，因爲它就是一個閱讀了市面上所有書的老師，只是不記得某段話出自哪裏。
+通過與高水平的 AI 對話（ie，最先進模型的“[[https://zh.wikipedia.org/wiki/%E9%95%BF%E8%80%83][長考]]”模式），可以極大地滿足學習的好奇心，亦能補充書上沒有的闕處。
+* TODO 學 Vim，Emacs，VSCode 最爽的瞬間 top 10
+:PROPERTIES:
+:EXPORT_FILE_NAME: to-learn-programmers-editor
+:END:
+#+begin_src toml :front_matter_extra t
+  genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+* TODO Kindle 個人使用評測——這樣越獄，能讓二手 Kindle 多值 100 元！
+:PROPERTIES:
+:EXPORT_FILE_NAME: kindle
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+你有沒有這樣一種經歷：在初高中十幾歲時夜半不睡覺，拿着一個 2 寸一點大屏幕的 mp3 看小說。
+雖然 txt 排版的圖書格式很爛還有錯別字，但是真能讀上幾百來頁不帶停，讀完一個系列還意猶未盡。
+如果有，那麼恭喜你，你也是一位愛書之人，而 Kindle 正是給喜歡讀書的人的好東西。
+** 選購 Kindle 的想法
+作爲遠離手機的一步，我希望 Kindle 能夠承擔我的閱讀需求，專器專用也。
+選購一個二手 Kindle，因爲 Kindle 耐用且二手實惠。
+{{{sn( +相信很多 Kindle 都用來蓋泡面了。+ )}}}
+換作正版 Kindle 很有可能限制越獄功能，否則商家不給保修。
+我的選擇是購買 Kindle PaperWhite 4, 因爲墨水屏能防止屏幕傷眼，更方便閱讀。
+
+本來以爲 KPW 有個 6 寸大，尺寸和我的 iPhone13 差不多也行。
+此 95 新 KPW4 是 380 元入手，實際上拿到這個六寸却是一個小平板一樣，其大小遠超出我的預期。
+{{{sn(雖然有明顯但不影響閱讀的劃痕，這價格要什麼自行車呢。)}}}
+
+
+#+DOWNLOADED: screenshot @ 2025-12-10 18:35:56
+[[file:Kindle_個人使用評測——這樣越獄，能讓二手_Kindle_多值_100_元！/_20251210-183556screenshot.png]]
+ 
+** 越獄流：Adbreak 踩坑記錄
+{{{sn(Kindle 是基於 Linux 的系統，很多在 Linux 上找到的漏洞都可以套在 Kindle 上以提升權限。
+越獄方法就是這麼來的。)}}}
+
+推薦英文社區的越獄教程：[[https://kindlemodding.org/][Kindle Modding Wiki]] ，
+以及中文社區的相關補充內容： [[https://bookfere.com/post/412.html][Kindle 为什么要越狱？Kindle 越狱有哪些风险和好处？ – 书伴]]，
+或是[[https://linux.do/t/topic/1058730][L站的翻譯]]。
+這裏只講一些個人的具體操作。
+
+越獄與閱讀器的固件版本相關：低於 5.18.1 版本可以用 ~WinterBreak~ 越獄，
+而再高一點點則需要 [[https://kindlemodding.org/jailbreaking/AdBreak/][AdBreak]] 。注意查看固件版本高低以選擇破解方式。
+就以我的 Kindle Paperwhite 4 爲例，你需要一個 *不在中國* 的亞馬遜賬號，
+因爲他們的電子書商場已經退出中國，不會給你推薦對應的廣告。
+{{{sn(如果你在英文社區的 Troubleshooting 看到有 CN，不要相信……用美國地區吧)}}}
+
+給亞馬遜的賬號做到國外去，只需要提供國外地址（使用谷歌地圖），手機號都用國內的就可以。
+如果已經注冊了國內賬號，則可以先注銷賬號。
+{{{sn(小心你的已購電子書也會被清空；最後需要在收到短信的地址裏確認注銷。)}}}
+
+剩下的就是改變賬戶地址，添加支付方式，然後打開廣告。
+你需要在亞馬遜官網登錄，Account → Digital Services and Device Support →
+Kindle Content → Manage Your Content and Devices → [[https://www.amazon.com/hz/mycd/preferences/myx#/home/settings/payment][Preferences]]
+→ Country/Region Settings → Change 以修改賬戶地址。
+{{{sn(填一個真實地址，怎樣都好，用Google Map隨便點一個美國地址吧。)}}}
+同頁面的 Digital Payment Settings 跳轉到 [[https://www.amazon.com/cpe/yourpayments/settings/manageoneclick/ref=mycd_prefs][Your Payments]] ，添加銀行卡；
+{{{sn(包括中國大陸的銀聯卡。)}}}
+然後回到 [[https://www.amazon.com/hz/mycd/digital-console/alldevices][Devices]]，打開 SPECIAL OFFERS。
+如果你的地址和支付方式都是可用的，就不會出現報錯，成功打開廣告。
+否則，回去再檢查一下地區和支付方式。
+
+另外，當 Kindle 可以看到廣告後，電腦連接 Kindle，
+你可能找不到其中的 system 文件夾，即使打開了文件管理器的“顯示隱藏文件”。
+{{{sn(這可能是Windows文件瀏覽器提供的保護。它就是不顯示在圖形界面上。)}}}
+那麼，你可以用 PowerShell 命令行操作，或是手動輸入 ~D:/system~ 進行訪問。
+{{{sn(假定你的Kindle接在PC上，并分配了盤號 ~D:~ ；請自行修改。)}}}
+** Koreader 體驗 & FAQ
+總體而言，Koreader 的體驗是好於 Kindle 原生閱讀器的。
+
+*** 一贏：PDF 閱讀
+
+*** 二贏：書架與歷史記錄
+
+*** 三贏：自定義字體、插件等功能
+1. profile 插件，美觀的
+2. assistant AI 插件，閱讀神器，就憑開源這個功能也能打過一票閉源閱讀器。
+   配合免費大模型 api，就是最好的閱讀助手。
+*** Calibre 配合 KOReader 的一些細節
+Calibre 是一個開源的圖書管理工具。自然，它也對最出名的閱讀器做了適配。
+把 Kindle 直接連到電腦上，Calibre 會把 Kindle 當作設備并與之同步，發送圖書到設備。
+但對於越獄後安裝的 KOReader，它默認跨平臺支持 epub，而對於 mobi 文件，不能展現其封面，
+然而 Calibre 會在把圖書發送到 Kindle 時自動把 epub 圖書轉化爲 mobi 格式。
+因此，KOReader 裏可能看不到這些圖書的封面。
+
+解决方法是修改 Calibre 的插件在發送圖書到 Kindle 時的默認行爲。
+打開首選項 → 高級選項 → 插件 → 設備接口 → Kindle Device Interface，
+點擊“自定義插件”，在“可用格式”中找到 epub，并將其
+* DONE 2025年的四十問
+CLOSED: [2025-12-18 Thu 17:26]
+:PROPERTIES:
+:EXPORT_FILE_NAME: 40-questions-2025
+:ID:       071a7268-f670-4439-9909-3a7a87f2e368
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "ox-hugo/_20251221-154545screenshot.png"
+#+end_src
+
+#+begin_quote
+圖源：[[https://www.youtube.com/watch?v=_TwYA5pkGIQ][Camellia Official (youtube)]]
+#+end_quote
+
+@@hugo:{{< topic-header kind="music" label="音乐测评" title="专辑定位" icon="♪" >}} 这里放 1-2 句说明，作为该文章的分类题头。 {{< /topic-header >}}@@
+** *你今年做了哪些之前从未做过的事？*
+   - 今年寫了這個四十問[fn:1]。
+     雖然沒人過問，今年也是第一次回答四十問，然而每個習俗總是有個發端；
+     如果可以，每年都寫一篇記錄，來看看自己22歲之後的生活。
+      #+begin_quote
+   一個現象是，度量生活的尺度越大，從一天到一周、一月、一年，人所做的事情是趨於確定的。
+   比如，一天你可以在家在學校打遊戲寫作業，或是萬達廣場吃着火鍋唱着K，還能去看演唱會，去跑團和桌遊；
+   然而一周之內要麼是上課或考試周、要麼是旅遊黃金周、或是過年的一周。
+   你完全能預測到一個月之內你主要是做什麼：一學期的第一個月準備回校、第二、三個月上課、第四個月準備考試和放假。
+   甚至放到一年，不出意外的話你還是個學生。
+   你用六年讀小學、六年讀初高中、四年讀大學，從而適用於一半以上的大學生的生活軌跡。
+   我都不用說，現在的10後沒一個活到成年，或是200年後人都要死，這種極强的客觀規律。
+
+   物理學有個詞叫“重整化”來描述這一現象，即在微觀世界中混亂無序的自由狀態，放到宏觀世界就會涌現出一致的規律。
+   生活同樣被重整化的趨勢是不可避免的。而我希望能通過記錄一下自己的生活，看看自己有沒有獲得更多的進步。
+      #+end_quote
+
+   - 今年買了電吉他。作爲不會寫音樂的補償，玩一玩樂器吧。
+     
+     電聲樂器正是二十世紀下半部分的音樂的核心，不學一下就不能完全地理解搖滾技術，
+     而搖滾的地位在當代流行音樂中一向很高。
+     雖然如此，現在玩玩樂器也沒有强烈的動力，{{{ru(可能,顯然)}}}會鴿了。
+     
+** *你有没有遵守年初时和自己许下的约定？*
+
+   - 我一直在想今年要發布自己的音樂專輯，很可惜今年只是稍微玩了一點合成器，學了一點樂理，
+     而這都與實際做音樂的進度沒太大關聯。
+     [[https://zh.wikipedia.org/wiki/%E8%89%BE%E8%B2%BB%E5%85%8B%E6%96%AF%E9%9B%99%E8%83%9E%E8%83%8E][Richard D. James]] 14 歲時就做出了震驚世人的IDM音樂，直接影響了《我的世界》的音樂風格；
+     我實在擔心再大一點就因爲太老而做不出我心目中的好音樂了 （Too old to /music/ ）。
+
+   - 另一個就是開自己的博客，反反覆覆寫過很多次，然而沒有堅持下來。
+     但是現在已經實現了，
+     感謝 GPT Codex 讓我能編寫出自己的博客……。
+   
+** *你身边有人生孩子了吗？*
+
+   暫無；然而我看到很多找到了對象，還發在朋友圈裏！
+
+** *你身边有人去世了吗？*
+
+   死亡離我還很遠；最近的身邊人是我的一位姨外婆，得了腸癌而家人不讓已知，形容枯槁消瘦。
+
+** *你去了哪些城市/州/国家？*
+
+   重慶，就是那個籤立雙十協定的地方、吃麻油火鍋、坐一坐長江索道，巴適得板。
+
+   最大的感想是吃個涼面要放糖，比較離譜。
+
+   {{{sn(+在山城重慶，自動檔司機也要考上坡停車起步。+)}}}
+
+   另一個感想就是外國人也很多（比長沙多），明明是更加內陸的地方。
+
+** *明年你想要获得哪些你今年没有的东西？*
+
+   如果是自已攢的話，就搞一個開源遊戲機，裝一些經典老遊戲玩玩。
+
+   如果是別人送的話，來一款單反相機，我就能學一學攝影，拍一拍夜空最亮的星{{{sn(現在還是頂着個iPhone嗯拍照的水平。)}}}。
+
+** *今年的哪个或哪些日子会铭刻在你的记忆中，为什么？*
+
+   今年一月初的考研，以及本科畢業論文的答辯。
+   還有拍畢業照的那天，自我感覺十分奇妙：我真的有一宿舍的朋友。
+
+   2025年8月21日，我考過了自動檔科目三。 {{{sn(sooooooo coooooooooooool)}}}
+
+** *你今年最大的成就是什么？*
+
+   拿下駕照
+
+** *你今年最大的失败是什么？*
+
+   我的英語教學方法，如果能灌輸給我的親妹，讓她掌握英語的道理，想來對學習的促進作用是巨大的。
+   可惜我沒能帶領好她，十分可惜。
+   可能是因爲已經學了書法和繪畫，她是要走藝術生路綫的。
+{{{sn(我一直支持未來的趨勢是做好躺平準備，不應梭哈理工科知識，因爲理工人的供給明顯過剩了；
+   然而現在才發現，學會英語仍然是爲數不多有明顯正收益的學習，即使是决意躺平的人。
+   關鍵詞：睜眼看世界。)}}}
+   
+
+** *你今年还遇到过哪些困难？*
+
+    畢業論文急忙趕制，或是其他種種，寫論文的時候如同地獄風景，皮質醇爆表。
+
+** *你今年是否生过病或受过伤？*
+
+    - 二月份在老家，鼻腔發炎；可能是因爲在廣州待太久，鼻腔已不適應冷空氣導致過敏。
+      爲此買了幾十塊錢的鼻鹽水噴劑。
+
+    - 五月份因不明原因發高燒，半夜兩點問宿管要布洛芬。
+      這一下就難受了三天，終於去醫院問診，醫生也只是打布洛芬點滴。
+      之後加購兩板{{{ru(東北製藥,とうほくせいやく)}}}的維C片。
+      {{{sn(後來發現需要用學生醫保抵錢但不知道怎麼做，報銷單什麼的，建議沒搞清楚過的大學生再多看看學校的醫保政策；這都是後話了。)}}}
+
+    - 十二月份，切紅薯時水果刀不小心手刃到大拇指。
+      馬上做了止血與消毒，加上雖然砍進肉裏，并沒有掉下來什麼東西，一周也就好起來了。贊美人體的恢復能力。
+      {{{sn(意識到左手大拇指的重要性：沒有它我就按不住空格鍵，也轉不了手柄左搖杆，雖不致命但也有點煩。)}}}
+
+    - 其他微小的劃傷燙傷，不計其數。
+      提醒諸位：了解一點急救方法總是很好的，包括不要用雲南白藥污染創口。
+
+** *你今年买过的最好的东西是什么？*
+
+    最好的是二手 Kindle ，帶給我閱讀習慣的新希望，我主觀認爲它是最好的。
+
+    其次則是在今年秋冬季漲價浪潮之前買下的32G筆記本內存。
+    {{{sn(低買自用蝴蝶刀這一塊。)}}}
+
+    再次則是減肥的 Semaglutide，讓我一個月減下15斤肉。
+    {{{sn(然而後來發現回到學校就會反彈，因而評級下降了。)}}}
+
+** *谁的行为值得去表扬？*
+
+    知乎 [[https://www.zhihu.com/people/wu-ren-jun-28][@你的ZombieMan]] 和知乎 [[https://www.zhihu.com/people/wang-xian-nan-da-tian-cai][@陈仙男大天才]] 是在知乎上最近關注的兩位義人。
+
+    前者精確把握兩性情感爲男同胞去魅，後者則打破社會認知信息差，大力推廣躺平套利方案。
+    我聽了這兩位義人的講，受益良多。
+
+** *谁的行为令你感到震惊？*
+
+    我的姑姑她女兒終於上高中了，最近時不時地請我給她女兒補習物理。
+
+    因爲我實在沒有高中補習的經歷，我覺得高中生要麼待學校自己學習好了，補習就沒什麼必要。
+    
+** *你大部分的钱都花到哪里去了？*
+
+    除了吃飯和學費，就是買電子產品了。
+
+** *有什么事让你感到超级、超级、超级兴奋？*
+
+    當聽一首歌并對上電波後，只要大力晃動四肢，就會發出發癲一般的尖笑與咆哮，抽象地爬行。
+
+    啊，那就是波奇醬在無人知曉的地方發起癲一樣的感覺。只要沒有活人看到我發癲。
+
+** *哪首歌会永远让你想起这一年？*
+
+   [[https://www.youtube.com/watch?v=E7FU_mqhFGk][Justice – Neverender (Starring Tame Impala) (Official Video) - YouTube]]
+
+   @@html:<iframe class="container" src="https://www.youtube.com/embed/E7FU_mqhFGk" title="Justice – Neverender (Starring Tame Impala) (Official Video)" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>@@
+
+   這是2024年發的一首歌；即使MV是宇宙歌劇風格，聽起來頗有撥雲見日的快感。
+
+** *与去年的这个时候相比，你是：感到更快乐还是更悲伤了？变得更瘦还是更胖了？变得更富还是更穷了？*
+
+    我說：我是更有一點自信了，因爲考研已考完，眼前的道路已經確定，它是往更有期待的方向延伸。
+    我確信這是我想要的。
+
+    {{{sn(@@html:<span style="background-color: black">可能是有一點變胖了。</span>@@)}}}
+    
+
+** *你希望自己能做得更多的是什么？*
+
+    Anki 上總有一些需要背的東西，雖然它對我確實有用，但是我也沒來得及背。
+
+    盡量減少背誦任務的負擔，可能唯一有剛性背誦需求的就是背單詞。如果能堅持背誦就好了。（然而現在不是時候）
+
+** *你希望自己能做得更少的是什么？*
+
+    少吃一點快餐比較好，我被碳水搞得天天扁桃體腫大+喉嚨炎症，苦不堪言。
+    現在宿舍搬出了學校，可以買一些水果送貨上門了，或許會好一點點。
+
+** *你是如何度过节假日的？*
+
+    在工位上坐一天。最好不過沒人打攪。
+
+** *你今年坠入爱河了吗？*
+
+    @@html:<span style="background-color:black;">實驗室一位研二師姐，仗着小臉長得好看了一點，來勾引我這個純情男大（雖然互不認識）。 </span>@@
+
+    @@html:<span style="background-color:black;">啊啊，我一定是顏控吧。然而你看着就心機很多，可能男友都換了幾個。誰不會喜歡你呢？</span>@@
+
+    @@html:<span style="background-color:black;">現在實驗室工位已經搬遷，你就再見不到我了，我也安心許多。</span>@@
+
+** *你是否有讨厌某个你去年此时不觉得讨厌的人呢？*
+
+    知乎 [[https://www.zhihu.com/people/long-ya-38][@九乡河龙牙]]，原本關注他是看他講一講馬一龍的航天技術，
+    然而現在一天到晚鼓吹他那个{{{ru(福,bī)}}}的考公考編，
+    號稱大學生的的命運就是要一直考公到38歲，把我看得超級無敵焦虑。
+
+    您也是老保是麼，很難不討厭了。
+
+** *你最喜欢的电视节目是什么？*
+
+    大長今是我今年刷得最快的電視劇。這種帶點歷史背景的劇是很好的。
+
+    [[https://movie.douban.com/subject/3892394/][仁醫]] 也挺不錯。
+    
+** *你读过最好的一本书是什么？*
+
+    今年是馬伯庸的[[https://book.douban.com/subject/26899537/][長安十二時辰]]。 
+
+** *你今年发现的最好听的一首歌是什么？*
+    
+    我聽的好歌太多了，應該再細分這一塊……
+    
+    結合 Last.fm 聽過的最多音樂的記錄：
+    
+    1. [[https://liluglymane.bandcamp.com/track/serious-shit][Lil Ugly Mane - Serious Shit]]
+
+       @@html:<iframe height=120px class="container" src="https://bandcamp.com/EmbeddedPlayer/album=356864207/size=large/bgcol=ffffff/linkcol=0687f5/tracklist=false/artwork=small/track=53292884/transparent=true/" seamless><a href="https://liluglymane.bandcamp.com/album/mista-thug-isolation">MISTA THUG ISOLATION by LIL UGLY MANE</a></iframe>@@
+
+    2. [[https://www.youtube.com/watch?v=88J-sEN7FB0][Liturgy - High Gold]]
+
+       @@html:<iframe class="container" src="https://www.youtube.com/embed/88J-sEN7FB0?start=60" title="High Gold" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>@@
+
+    3. [[https://www.youtube.com/watch?v=B38CY-4Rd6s&t=3080s][Daft Punk - Alive 2007 {Full Concert} - YouTube]] 
+
+       @@html:<iframe class="container" src="https://www.youtube.com/embed/B38CY-4Rd6s?start=3080" title="Daft Punk - Alive 2007  [Full Concert]" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>@@
+
+** *你今年看过最喜欢的一部电影是什么？*
+
+     [[https://movie.douban.com/subject/1292217/][Mulholland Drive]] 應是好於 [[https://movie.douban.com/subject/1291571/][The Lord of the Rings]] 的。
+    
+** *你今年吃过最好吃的一顿饭是什么？*
+
+    滿記甜品的琥珀果仁雙皮奶(29¥)。乾果加入雙皮奶吃起來很爽！
+
+** *有什么是你想要且得到了的？*
+
+    RED 站的藥，我靠 OPS 面試曲綫救國刷出來了；順帶附送 GGn 的藥，後者成爲了我一整年的寶藏網站。
+
+** *有什么是你想要却没有得到的？*
+
+   我之前一直想買一個 Switch 吧，破解的也好。但是今年6月就出了 Switch 2。
+
+   即使買新不買舊，現在的 Switch 1 也有很多人炒，600 元子一個呢；
+
+   我想入手一個磚機（便宜一點）自己刷固件，結果就是固件也要到網上買的，二十塊錢一個；
+
+   我不願意接受我自己不能獨立破解越獄出來東西，然而折騰硬件已經是EE學生的工作了；
+   後來我就把 Switch 的事給淡忘了。
+
+** *你生日那天做了什么？*
+
+    我沒什麼實感，但家裡做了一頓豐盛的晚飯（可能是點了烤鴨外賣來慶祝，我不記得）。
+
+** 有什么还未发生的事，如果发生了，会让你的这一年变得无比满足？
+
+    把我的{{{ru(該死的,damned)}}}音樂專輯做好并發出去。
+
+** *你会如何描述你今年的个人时尚风格？*
+
+    稱不上風格，只是稍微脫離了一點理工男審美，終於來到直男審美平均值！
+
+** *是什么让你保持理智？*
+
+    非那雄胺+手藝活
+
+** *你最欣赏哪个名人/公众人物？*
+
+   知乎[[https://www.zhihu.com/people/Masaki.Ryuu][@東雲正樹]]，腳底板學問家，領先粥遊潮流數年；他的評論區有最多的吊圖。
+    
+** *哪个政治问题最令你有感而发？*
+
+    現在最火熱的女權問題，也正在逐漸地脅迫我的歲月靜好。男的看上就就要被女的打倒了！
+
+    我時不時會對着一些具體案件應激，私下發表一些看法。
+    然而更多可能是因爲{{{ru(國男,區區在下)}}}與女性相處經驗不足帶來的結果。
+    （就是太內向了）
+
+** *你想念哪些人？*
+
+    高二的同學，其智商平均值可能是我所見過最接近於義人的。
+
+    除非哪天我再去P大T大巡禮一遍。
+
+** *在你新认识的人之中，谁是最好的？*
+
+    我的最後一位駕校（女）教練，她帶我考過了駕照。
+
+** *今年你学到了什么宝贵的人生经验？*
+
+    1. 選擇大於努力；特別地，要選擇環境就要選擇自己能輕鬆壓別人一頭的環境。
+
+       比如我知道自己完全有中上985的實力，然而待在普通211裏也沒關系。
+
+       這樣就不會陷入被別人審視與選擇的悲劇，能更多地找到自已。
+
+       22歲是精力、時間、情感最爲充沛的時候。不要在惡性競爭中浪費性命，要保存資源。
+
+       ——然後在機會到來的那一天，賭上全力去梭哈。
+
+    2. 人生是一種“隨機過程”。
+
+       很多時候，機遇是被隨機性决定的；甚至我今天上網有什麼新發現與想法，都純看我得到了什麼輸入。
+
+       因此，過好生活的重要方法是，盡可能多地做出嘗試，從而在疊加的隨機性中得到確定的結果。
+
+** *能够总结你这一年的一句话是什么？*
+
+    @@html: <span style="font-family: Times New Roman; font-size:2.8em;">Two roads diverged in a wood, and I— <br/>I took the one less travelled by, <br/>And that has made all the <em>difference</em>. </span>@@
+
+* TODO 不想刷SICP就給我X——計算機科學的入门神书
+:PROPERTIES:
+:EXPORT_FILE_NAME: sicp
+:END:
+#+begin_src toml :front_matter_extra t
+  genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+e
+* TODO “然而，這畢竟是我的孩子”
+:PROPERTIES:
+:EXPORT_FILE_NAME: your-own-program-from-scratch
+:END:
+#+begin_src toml :front_matter_extra t
+  genres = ["historical"]
+  recommended = true
+  kicker = ""
+  [cover]
+  image = ""
+  hero = ""
+#+end_src
+
+* TODO 我为老ThinkPad安装了BSD！这是它的结果……
+:PROPERTIES:
+:EXPORT_FILE_NAME: thinkpad-freebsd
+:ID:       9e799520-b86f-4eb8-ba34-149f43047d8e
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "ox-hugo/_20251221-163624screenshot.png"
+#+end_src
+
+#+begin_quote
+圖源：[[https://www.youtube.com/watch?v=QF9tzn7UUIo][Cuphead - Full Game Walkthrough - YouTube]] 
+#+end_quote
+
+* TODO 計算機學生：寫博客
+:PROPERTIES:
+:EXPORT_FILE_NAME: cs-write-a-blog
+:ID:       fcbfebfc-1562-4304-8a08-67c92b9ffb8d
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "小的有小的打法，大的有大的打法"
+  hero = "ox-hugo/_20251221-172821screenshot.png"
+#+end_src
+
+#+begin_quote
+圖源：電影 American Psycho
+#+end_quote
+* TODO 隨機過程（Stochastic Process）：學習筆記
+:PROPERTIES:
+:EXPORT_FILE_NAME: stochastic-process
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "個人學習隨機過程的全流程邏輯。"
+  hero = ""
+#+end_src
+
+隨機過程：一組相關聯的隨機變量，或是隨時間的運動圖像。
+前一種圖象或許可以幫你理解隨機過程的基礎，與概率論無縫對接；
+而後一種可以引導出無限的隨機變量，
+把你帶入更數學化的，隨機過程的積分。
+** 伯努利過程
+1. 伯努利過程與馬爾可夫鏈
+   - 伯努利過程的每次實驗都是相互獨立的，自然也就無記憶的；
+   - 馬爾可夫鏈也可稱爲無記憶，把全鏈的歷史壓縮到當前狀態。（馬爾可夫性）
+2. 伯努利過程與泊松過程
+   - 獨立增量，平穩增量。後者是伯努利過程的小量極限。
+   - \(\text{Binomial}(n, \lambda \Delta t)\rightarrow \text{Poisson}(\lambda t)\)
+     小步長，稀有事件、平均速率不變下的極限。
+3. 首次到達等待時間     
+   - 伯努利過程：\(P(T=k)=(1-p)^{k-1}p, k \in \mathbf{N}^{+}\)
+     無記憶性，條件概率：\(P(T>m+n|T>m)=(1-p)^{n}\)
+   - 泊松過程：\(P(W>s+t|W>s)=e^{-\lambda t}\)
+
+無記憶性，k個用戶到達的用時？\(Y_{k}=\sum_{1}^{k} T_{i}\)
+求分布 \[P_{Y_{k}}(t)\]，即求 \[P(Y_{k}=t)\]。後者等於（前t-1時間到達k-1次的概率）*（t時間到達的概率）。
+期望與方差易解。
+
+分裂的伯努利過程：兩個服務器接受任務。先丟一枚硬幣判斷是否到達，再丟一枚硬幣判斷任務分給誰去做。
+反過來，也可以合并伯努利過程。可以解釋爲男女顧客。
+
+** 泊松分布
+一個銀行職員，用他所學的伯努利過程來計算每秒鐘到銀行的人的分布。
+經理看到他的所爲，對他說，“你爲什麼不直接計算每毫秒到銀行的人呢？”。
+職員於是按照毫秒計時；一下子就記了成千上萬個0, 只有幾次記上了1.
+職員突然開竅：只記住顧客到達的時間點不就好了？
+時間是連續的；這個過程也就成了泊松分布。
+
+- \(P(k, \tau)\) 一段時間到達 \(\tau\)次的PMF，僅與 \(\tau\) 時間段的長度有關。
+- 不相連的時間段的到達次數分布，是相互獨立的。
+- 對於極短時間 \(\delta\)，認爲 \(P(0,\delta)+P(1,\delta)+o(\delta^{2})=1\) 。
+  到達率：\(P(1,\delta)=\lambda\delta\)。即 \[\lim_{\delta\rightarrow 0}\frac{P(1,\delta)}{\delta}=\lambda\] 。
+- \([0,\delta]\) 時間內到達次數的期望 \(E[k]=\lambda\delta\) 。
+
+- 一段時間 \(\tau\) 中分爲了 \(n\) 個間隔，每個間隔長度爲 \(\delta\)。
+  於是實驗次數 \[n=\frac{\tau}{\delta}\] 。
+  這段時間裏就出現了一個伯努利過程，因爲每次試驗的獨立性。
+  其一次試驗的成功概率爲 \(p=P(1,\delta)=\lambda\delta=\frac{\lambda\tau}{n}\) 。
+- 用伯努利過程模擬泊松過程的 \(P(k,\tau)\) ，便是取 \(\delta\rightarrow 0\) ，\(\lambda\tau=np\)。
+  解釋： \(\tau\) 時間內的到達率，等價於 \(n\) 次實驗成功的期望。
+  \(n\) 次實驗成功 \(k\) 次： \(P(k,\tau)=\binom{n}{k}(\frac{\lambda\tau}{n})^{k}(1-\frac{\lambda\tau}{n})^{n-k}\)
+  由於 \(\delta\rightarrow 0, n\rightarrow \infty\) ，取極限可以得到： \(P(k,\tau)=\frac{(\lambda\tau)^{k}e^{-\lambda\tau}}{k!},k\in \mathbf{N}\)。
+- 期望： \(\mu=np=\lambda\tau\) 。方差： \(np(1-p)=np=\lambda\tau\) 。
+  離散分布 \(Pois(\mu)=\frac{\mu^{k}e^{-\mu}}{k!}\)，概率質量函數 \(PDF(Pois(\mu),k)\)。
+
+\(Y_k\) 的解釋：發生第k次到達的時間。這是連續的。
+\[f_{Y_{k}}(t)\delta=P(t\leq Y_{k} \leq t+\delta) P(k-1 arrive in [0,t]) \lambda\delta\]
+\[f_{Y_{k}}=\frac{\lambda^{k}y^{k-1}e^{-\lambda y}}{(k-1)!}\] （Erlang 分布）。取 k=1,則第一次發生的可能性爲一個指數分布，對應離散的幾何分布。
+
+|                         | Poisson          | Bernoulli  |
+| 時間                    | 連續的           | 離散的     |
+| 到達率                  | lambda每單位時間 | p每次實驗  |
+| 一定時間的到達次數的PMF | 泊松分布         | 二項分布   |
+| 下一次到達時間的分布    | 指數分布         | 幾何分布   |
+| 第k次到達時間的分布     | Erlang分布       | Pascal分布 |
+
+- 合并與分解泊松過程
+  + 兩個獨立的泊松隨機變量之和也是泊松的。
+    解釋：區間[0,2]和區間[2,5]各表示一個獨立泊松隨機變量。
+    它們加起來就是區間[0,5]的泊松隨機變量。實際上是期望相加。
+  + 兩個獨立的 *泊松過程* 之和還是泊松的。
+    解釋：紅燈亮有一個 \(\lambda_{1}\) ，綠燈亮有一個 \(\lambda_{2}\), 合并起來只看燈亮，還是一個泊松的。
+    分類討論（區間 \(\delta\) 內兩個燈都不亮）并丟掉 \(o(\delta^{2})\) ，則合并的到達率爲 \((\lambda_{1}+\lambda_{2})\delta\)。
+
+- 隨機到達的悖論
+  + 一巴士公司宣稱，他們公司的車以泊松分布，保證 \(\lambda=4 /\text{hour}\) 的到達率到車站。
+    即平均每隔 \(E[T]=15\text{min}\) 左右會來一輛車。
+    作爲調查員，你在一天內隨機地到達車站，看看是否如公司所說的一樣。
+  + 到車站後，你詢問了等車的乘客，他們已經等了 \(T_{1}'=12\) 分鐘。
+    你又等候了 \(T_1=11\) 分鐘，等來了下一輛車。
+  + 重復多次實驗，你得到 \(E[T_{1}'+T_{1}]=30\text{min}\) 。
+    這是否能拿來投訴公司的發車與其描述不符？
+
+
+- 更多的過程與采樣時的偏差
+  差異來自於第一次到達的分布：不一定是指數分布，而只需獨立同分布。
+  + 更新過程 Renewal process
+    巴士公司保證始發站發車間隔要麼是5分鐘，要麼是10分鐘。
+    則平均發車間隔 \(E[T]=7.5\) 。
+
+    然而考慮一個隨機到始發站的人，他更有可能落到10分鐘的間隔。
+    對該人而言，平均發車間隔 \(E[T']=\frac{2}{3}\times 10+\frac{1}{3}\times 5\) 。
+  + 在概率與統計中，存在大量的偏差。
+    聲稱：美國大部分家庭是四人的，但大部分人所處的家庭是六人的。
+    這不會引發悖論，因爲隨機取一個人，他更有可能有一個六人的家庭。
+    就像隨機一個國家的人口不過一億，但隨機一個人很有可能來自於上億人口的國家（網上聊天的人背後都有一個强大的祖國XD）。
+
+
+
+
+
+
+
+
+
+
+
+** 馬爾可夫鏈
+隨機過程的狀態是有限或可數無限的，因此與自然數的子集形成了一一映射。
+這子集\(\mathcal{G}\)稱爲狀態空間，
+而隨離散時間\(n=0,1,2,\cdots\)定義的各隨機變量
+\(X_n\in \mathcal{G}\)是對應各時間的狀態。
+{{{sn(一堆互不相幹的變量\(X_n\)當然也可以是隨機過程。因爲它們獨立同分布，
+這隨機過程的狀態的概率分布不會隨着時間變化。)}}}
+{{{sn(可惜這就太沒意思了，我們希望了解的隨機過程是，
+現在的變量的概率分布 *受過往與現在的狀態影響* 。)}}}
+
+我們說一個隨機過程是 Markov 鏈，則它的隨機變量有如下約束：
+
+- Markov 性： \[P(X_{n+1}=x_{n+1}|X_{0}=x_{0},\cdots,X_{n})=x_{n}=P(X_{n+1}=x_{n+1}|X_{n}=x_{n})\]
+- 穩定轉移：條件概率 \(P(X_{n+1}=y|X_{n}=x)\) 本身不隨時間變化。
+
+我們先考慮二狀態的 Markov 鏈：
+#+begin_quote
+這裏有一個機器，從某一天起始，每天要麼是好的，要麼是壞的；
+
+若第 n 天機器是壞的，則第 n+1 天修好的概率是 p；
+若第 n 天機器是好的，則第 n+1 天搞壞的概率是 q。
+
+第0天開始，機器是壞掉的概率爲 \(\pi_0(0)\)。
+#+end_quote
+
+Markov 性表明了概率分布的簡單遞推關系，不難求出：
+\[P(X_{n}=0)=\frac{q}{p+q}+(1-p-q)^{n}\left(\pi_{0}(0)-\frac{q}{p+q}\right)\]
+** 馬爾可夫鏈 II
+馬爾可夫鏈描述了最普適的一種離散隨機過程。
+\[\text{NewState}=\mathcal{F}(\text{OldState},\text{Noise})\]
+- 舊狀態到新狀態之間用一個函數進行變換。
+  有點牛頓力學與運動學的味道：現在的運動狀態决定了下一秒它的狀態。
+- 然而，輸入還需要一點隨機性的噪音，構成了隨機過程的本質。
+
+對比伯努利過程：馬爾可夫過程有多個狀態，而伯努利過程只有兩個狀態。
+因此，伯努利過程可以由一個二狀態馬爾可夫過程來刻畫。
+
+收銀臺接待顧客的模型
+- 簡單起見，令顧客每時刻到達收銀臺爲一個伯努利實驗（概率p），
+  則下一顧客到來時間爲幾何分布。
+- 顧客每一時刻服務完成的可能性也爲伯努利實驗（概率q），
+  接待當前顧客直至顧客離開的時間同樣爲幾何分布。
+- 注意，如果隊列爲空，則不需要服務；否則收銀臺持續接待顧客。
+  這就需要注意當前隊列的狀態了；我們以隊列人數來標記爲狀態。
+- 也可以考慮隊列有上限，到達上限後便不能進入更多人。
+  這樣，隊列的狀態是有限的。
+
+從初始狀態 \(X_{0}\) 到狀態 \(X_{i}\) 的轉移概率
+一個顯然的想法是，給定隨機過程初始狀態，我想知道過了一定步數後，多大概率我會到達某狀態？
+- \(r_{i}^{j}(n)\)：從狀態i出發，經過n步到達狀態j。
+- 馬爾可夫性可以忽略過往路徑，只看當前狀態。
+  這給了我們一個漂亮的等式可以算出新狀態的到達概率。
+  L\[r_{i}^{j}(n)=\sum_{k}r_{i}^{k}(n-1)r_{k}^{j}(1)\]
+
+
+簡單的馬爾可夫鏈在長期跳轉後，處於任意一狀態的概率是穩定收斂的，且與初狀態無關。稱之爲平穩分布。
+也即：\[\forall i, \pi_{i}=\sum_{i}\pi_{i}P\] 方程組。
+然而，對更復雜的馬爾可夫過程，兩種情況使得平穩分布不存在：
+- 自回歸狀態與轉移狀態。
+  有些狀態在跳出該狀態後總有路徑回到該狀態。這是自回歸狀態。
+  與之相對的則是轉移狀態。
+  自回歸狀態可以有一個或幾個相互溝過的狀態組成，剩下的就是轉移狀態。
+
+  如果想要結果與初狀態無關，就只能有一組自回歸狀態，包含該過程的所有元素。
+
+- 跳轉周期。
+  即使是在自回歸狀態裏，也有可能加上了對隨機性的限制：
+  一個鏈在每次更新時，使得當前狀態在兩個或多個組之間來回跳。
+  這可能導致不收斂的結果。
+
+  如果想要結果收斂，則任意狀態之間的周期最大爲1，是無周期的。
+
+- 排隊論/CTMC/生滅過程
+  Erlang 電話公司（丟失模型）
+  + 總數B條電話綫，對每一微小時間 \(\delta\)，
+    狀態 \(i\) 變爲 \(i+1\) 的概率爲 \(\lambda\delta\) ，
+    變爲 \(i-1\) 的概率爲 \(i\mu\delta\) 。
+  + 平穩狀態：\(\lambda\pi_{i-1}=i\mu\pi_{i}\)
+    聯想到出=入的均衡。
+    求解：\(\pi_{i}=\pi_{0}\frac{\lambda^{i}}{\mu^{i}i!}\)， \[\pi_{0}=\frac{1}{\sum_{i=0}^{B}\frac{\lambda^{i}}{\mu^{i}i!}}\] 。
+  + 更重要的問題：確定達到狀態B的穩態概率 \(\pi_{B}=P(\text{busy})\) 的值。
+    此時，打電話的人會顯示佔綫。而系統應該盡量減少出現佔綫的可能。
+- 吸收態的出現概率
+  此時，這個概率與初始狀態相關。
+  對於進入的吸收態 \(a_{i}\) ， \(i\) 表示特定的初態。
+  你可以列出方程組： \[a_{i}=\sum_{j}p_{ij}a_{j}\] 。
+  + 吸收態的到達期望時間
+    
+* TODO 冰箱與做飯談
+:PROPERTIES:
+:EXPORT_FILE_NAME: make-food-yourself
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "直到宿舍有了一個冰箱，我才知道怎樣做飯"
+  # hero = "/ox-hugo/template.png"
+#+end_src
+
+
+沒有冰箱，學生黨便幾乎談不上做飯了；因爲你承擔不起食材的損耗，每天都要去買菜。
+何況沒有冷凍櫃，則根本存放不了肉質品。
+有了冷櫃，你便解鎖了肉類的攝入，而這是最能讓人吃着爽快的。
+請看菜市場的雞胸肉：一斤市價在
+
+雞胸肉
+- 快餐店這種重成本的商家都是大量給雞肉加料的。也即控制成本就是做一些雞肉制品。
+  剛好我也吃慣了快餐店，所以并不抵觸雞胸肉。
+- 準備大量調料醃制：鹽和生抽防止雞肉變料酒去腥、
+
+雞蛋：蒸蛋器。早上吃兩個不餓。推薦控制蒸煮時間，別蒸過頭，趁熱吃下。
+三色豆：碳水。
+
+** 雞胸肉
+
+* TODO 大他者之夢——理工男的證道：學習的動力。
+:PROPERTIES:
+:EXPORT_FILE_NAME: the-big-other
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+在少數派上看到這篇[[https://sspai.com/post/105142][文章]]，看得我是一陣愉悅感。
+誠然，我是想到了他的這些計劃的可執行性，我甚至真的能把自己放在那個已經完成的位置上，
+想到完成目標時的快感，這足以讓我的腦內憑空預支許多多巴胺。
+
+- 我愿意为此付出多大的代价？
+
+  這就是行動點，是個人的决策樹。做經濟時，也要看到機會成本，等等。
+* TODO 用Anki實現打字背單詞
+:PROPERTIES:
+:EXPORT_FILE_NAME: anki-type-recite
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+
+** 引入
+記憶單詞分三個階段：
+- A1-A2: 這一部分都是基礎詞，包括許多固有詞以及簡單常用的外來語。
+  這一部分背單詞沒有訣竅，因爲你的詞匯量不及任何五歲小孩，輸出是不可能的；只好勸你硬記住基礎詞。
+  {{{sn(你不會真的去看那些小孩看的兒童書吧？反正我不喜歡讀。我的意見是，教有語言環境的母語小孩有一套方法，教沒有語言環境的成年人又有一套方法。)}}} \\
+  大部分語言以1500詞爲界限，這是第一個門檻。
+- B1-B2: 這一部分達到了部分高級詞，你可以從這一部分開始讀目標語言文本，有助於快速積累單詞量。
+  同時，如果能繼續記憶這一階段的詞匯，足以加快語言的掌握速度。
+  {{{sn(只要你別一直對着abandon背。雖然那些單詞書第一個單詞是abandon的，已經差不多（要該）有B1水平了。)}}} \\
+  這一階段的詞匯量臨界點有差異，我大概會劃到8000詞的水平；在這個水平以上就該轉變學習方法了。
+- C1及以上：這一部分需要了解更多高級詞，同時深入文化，涉獵極大量的目標語言意羣。
+  {{{sn(你知道“四書五經”“資本原始積累”“乙狀結腸”“脫氧核糖核酸”“甲基苯丙胺”在目標語言怎麼說嗎？
+  如果你知道它們的中文對應什麼東西，你或許也該了解它們在目標語言中的提法。)}}}
+  此時背單詞已經是低效而不足取的了，因而大量接觸你所感興趣的文本才能幫你記住更多詞匯，
+  同時你也在這一過程中達成了學習語言的目的。
+
+本文意在說明如何在 *A1-A2* 水平下記憶單詞——也就是，從零到第1500個單詞可以如何去背。
+
+這一階段的特點是，人完全沒有對單詞 *按形態分類* 的意識；你不可避免地在學習基礎詞匯後，還要再看一看語法來了解它們是怎麼用的。
+然而想要學習語法，沒有達到足夠造句的基礎詞匯量是不行的；你於是面臨了一個單詞記憶的 *冷啓動問題* 。
+具體表現，大概就是學英語永遠對着"apple""banana"背，學日語則對着「あかい」「パソコン」這些詞打轉，遲遲不能上升。
+
+當然，背會了五十音圖也很厲害，而哪怕是基礎單詞，多放個幾年也就會了；或許你是那種要用語法來支撐閱讀目標語言，從而積累詞匯量的學習方法。
+筆者從初一初二手抄五十音圖，到高中對着新標日初級自學了個位數章節，然後在大學狠狠薅了一把語法之後，完全理解了日本語。
+
+然而，如果你突發奇想，要四年學會四門語言，或是爲學校的二外考試所迫，則這一“隨心所欲”的方法還是效率太低了。
+於是我希望能建立起一種流程化地記憶單詞的方法，首先從初級階段開始。
+** 理論分析
+
+* TODO 數據庫入門
+:PROPERTIES:
+:EXPORT_FILE_NAME: database-introduction
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+
+- 邏輯獨立性、物理獨立性
+- 外模式、內模式、模式
+
+- 數據庫安全性
+  + 授權： ~GRANT 權限 ON 對象類型 對象名 TO 用戶名 [WITH GRANT OPTION];~
+    查詢權限 SELECT，全部操作權限 ALL PRIVILEGES
+    對象類型：TABLE 或 VIEW
+    用戶名：指定用戶或全體用戶 PUBLIC
+    WITH GRANT OPTION 讓用戶可以傳播該權限
+  + 收權： ~REVOKE 權限 ON 對象類型 對象名 FROM 用戶名 [CASCADE|RESTRICT];~
+    CASCADE：級聯回收，一并收回所有傳播的權限
+    RESTRICT：受限回收，已經傳播的權限無法收回
+  + 創建數據庫模式權限
+    * 用戶創建數據庫對象的權限在創建用戶時實現
+      ~CREATE USER username [WITH DBA|RESOURCE|CONNECT];~
+      只有root才能創建用戶，權限包括DBA、RESOURCE和CONNECT（默認）。
+    * DBA：所有權限
+      RESOURCE：不能創建模式和新用戶
+      CONNECT：只能登陸數據庫
+  + 數據庫角色
+    如同Linux的組管理，可以批量賦予權限。
+    * 創建角色 ~CREATE ROLE 角色名;~
+      添加角色或用戶到角色 ~GRANT 角色 TO 角色/用戶~
+    
+- 數據庫完整性
+  + 實體完整性、參照完整性、用戶定義完整性。
+    實體完整性：定義主鍵且主鍵必須存在。
+    參照完整性：定義外鍵且外鍵必須引用在存在的位置上。
+    * ~CONSTRAINT fk_class FOREIGN KEY (cid) REFERENCES class(class_id)~
+      ~ON DELETE RESTRICT~ 不允許刪除被依賴的表
+      ~ON DELETE CASCADE~ 刪除被依賴的表則對應依賴的關系也被刪除
+      ~ON DELETE SET NULL~ 刪除被依賴的表則對應依賴的屬性設置爲NULL
+    用戶定義完整性：業務限制 ~CHECK~ 
+
+- 數據庫恢復
+  + ~BEGIN TRANSACTION;~ ~COMMIT;~ ~ROLLBACK;~
+  + ACID原子性、一致性、隔離性、持續性
+  + 事務內部故障、系統故障、介質故障
+  + 數據轉儲、冗餘數據、登記日志文件（重放）
+- 并發控制
+  + 封鎖、時間戳、樂觀控制法、多版本并發控制
+  + 封鎖：寫鎖/排他鎖（X鎖），讀鎖/共享鎖（S鎖）。
+    只能有一個X鎖，但可以有多個S鎖
+  + 一級封鎖協議：寫數據前加X鎖，事務結束後釋放
+    保證修改不丟失。
+    二級封鎖協議：寫數據前加X鎖，其他事務讀數據前加S鎖，讀完釋放
+    因爲X鎖和S鎖的互斥，保證不讀髒數據。
+    三級封鎖協議：寫數據前加X鎖，其他事務讀數據前加S鎖，所有事務完成後釋放
+    S鎖佔據整個事務，保證可重復讀數據。
+  + 可串行化調度：多個事務并發調度的結果，可以表示爲某串行執行的結果。
+    衝突可串行化調度：讀寫、寫寫之間是有順序的。調度應使得衝突操作的次序不變。
+    兩段鎖協議2PL：事務讀寫之前首先要獲得封鎖，且只能有一個封鎖。
+    這樣，任何并發調度都可以串行化。
+** 关系理论与规范形式
+*** 关系理论与码
+** SQL 语句
+* Edit
+在我的宿舍里放了几道菜。 红薯和紫薯是碳水的来源，虽然土豆或者米饭可能更便宜，但是它们是精致的碳水；而红薯和紫薯既能方便保存，而且做起来又带紫薯甜味，我很喜欢。 其次就是西兰花冷冻的西兰花，一袋一袋包装加上干冰运过来，其单价可能比本地菜场的西兰花还要贵。 但是这样散装的速冻西兰花它有个好处，就是能够占满下面的冷冻层。 而不大大的占用上面的冷藏层。，毕竟冷藏层是宿舍几个人共用的。  其三，就是经典的冷冻什锦蔬菜，也就是三色豆。 三色豆主要也是补充碳水的，然而如果把它们放到油锅里，加上一点生抽和蚝油就行，煎炒起来也是相当美味。 再次就是鸡胸肉了，鸡胸肉可以说是蛋白质和肉类摄入的平替。 如果一斤肉，只要七块钱，那么还要自行车干什么呢？ 吃鸡胸肉最重要的就是腌制 ，而腌制之后。 更加入味。 鸡胸肉作为肉类，制作的也更加方便，只需要把它放到蒸锅里做不到十分钟就可以。 甚至不能蒸久了，过久就会变老。 鸡蛋也是补充蛋白质的神器。 一天早上吃两个鸡蛋，快活似神仙。 而鸡蛋做熟也大概需要到十五分钟左右。 鸡蛋的蛋白自然充满了蛋白质，而蛋黄则又是一个宝藏。这上面几个加起来，可说冰箱才是厨房做菜的艺术。 没有它就存放不下这么多的菜。我曾经也的确买过很多的佐料，以及一个小型电锅。 然而，给我的做饭体验并没有那么好 。 
+
+每天晚上八点钟回到宿舍，然后就开始制作明天的中饭。 比如。 先开始煮起来，红薯和紫薯。 然后下炒锅加热，先把蔬菜给煸干，然后再添加佐料做熟，再放凉。 平时一些冷菜、剩饭剩菜之类的，最好放冰箱作为明天的午饭也就是这个道理。 现在红薯熟了，可以把它拿出来剥一层皮。 因为皮经常沾到了泥土之类。 然后把他们碾作泥。 撒上黑胡椒和盐品尝快感。 呃，如果是需要现做的蛋白质，则可明天再说。 早上起来煮两个鸡蛋，放在蒸蛋器的下层，煮两块鸡胸肉放在上层 使得鸡胸肉不至于一下就老掉，而鸡蛋也能够是吸到足够的热量。 这样。 早餐可以吃鸡蛋。 午饭就更加丰盛。有什锦蔬菜和西兰花。有作为碳水的红薯泥，以及鸡胸肉补蛋白质。 这的确是相当丰盛的一餐。 而且想来吃这么一餐，也就不需要去点十几块钱的外卖了。在广东而言。 的确还是不错的一笔生意账。 吃完饭后，倒也不急着洗碗，可以把它背回宿舍里再洗，然后继续做菜。虽然一下子背两个饭盒可能比较重，也就使得我不得不去背双肩书包来学校。 
+
+我一直想象说，用拍照的方式来记录我吃过的每一道菜。 这样的话，我可以更加的去着重它的口味和品质，而不是吃到嘴里到肚子里都是一样的。 菜分不同的种类，哪怕是那种高油高盐的快餐店 也可以对他做一些记录，以此来回味自己的口感。 我听说人决定自己想吃什么，是根据一道菜在舌头里的触感会是什么样子决定的？这就是我要记录的东西。 比如说看到这一碗煲仔饭可以选三个料。我可以加些什么，则一个一个试过来，然后找到自己更喜欢吃的口味和不喜欢吃的口味。 记录一道菜可以让我清楚的明白自己都吃了一些什么，也能够让我更加愿意去尝试一些多样的新品种的菜，不会一直在几个菜里面打转，尤其是快餐就就不至于天天沉迷于其中。 如果说吃饭也要讲究进步，讲究成长的话，那么就必须要先把它记下来，然后在每一次的选择之后做出相应的调整。 不断的去找到适合自己的那一部分。 
+
+使用语音记录不吐不快 ，能够把自己脑子中的想法马上给它放出来。 这种口语的输出，可能是最直截的一种记录方式（然而，其配置不能说低。 因为还要像我一样设置一个麦克风，以及在远程准备一个语音转录的模型，放在3090的服务器上面，等等）。 然后足以让我想清楚自己到底想要干些什么，而如果是写打字的话，又会显得比较慢。 哪怕是使用一种五笔或者是形码的打字方法，你也不能说像说话一样快，不然的话，那不就成了专业的速录员了吗？而且 既然已经有很好的语音转换方式，那么直接使用语音转换呃，跳过大字会不会更好？（在《广告狂人》里面，六十年代的广告制作人Don Draper也在他的办公室里采取了这种“语音输入方法”，虽然他是使用一块录音带来把自己的广告创意给录制下来，然后说不定给他的秘书再打字转成文本） 在以前可能像输入的准确方式是很重要的，这也是书写和打字的市场。然而现在的话，我们已经有大语言模型LLM，他们是能够很好的识别一个人说话的模糊意图的，哪怕有些字不准，或者语法不正确，他也能够明白过来。那么这个时候，语音识别的作用又进一步的提高了。 因为我就能够从语音，从自己的口里，把我的想象和想法尽可能的灌输出来。 然后再获得进一步的反馈。 全靠语音识别和LLM的功效。 哪怕需要一个校对，我也可以用比打字更快的方式进行校正，或者甚至再引入其他的LLM进行进一步的校对。 其效果是更流畅的。 让我们想象一个人的所为：他可能会接受大量的输入，而也会需要一点输出。 如果我们的输出越快的话，那么他能受到的反馈量，自然也会形成一种正比关系，这又能指导他形成更加多的调整。像这种雷霆万钧之力的变化，我觉得或许很有趣。 
+
+刚刚我说到雷霆万钧这个词，我突然发现钧 这个字好像并不能在现代汉语里作为单字存在，或者我也想象不出有什么二字的词语可以用来使用。 我现在一看，是所谓千钧一发等等。这些词都只出在成语里边出现，而没有那种二字词语。 虽然感觉也的确认识这个词，这说不定也比较常见。可是我就是记不了它是怎么用的了。 这可能就是一种连绵字的体现。 在我问AI之前，我甚至都不感觉我认得这个字本身的含义。我现在一看才发现，它是一个西周金文的字，是一个重量单位云云。 
+
+资本主义的最高阶段。 我一直在追求更加高级的资本主义。其实我爸和我妈都是从农村里出来的，他们就更喜欢恬淡一点的生活环境。 嗯，或者像我的同学一样。他们基本上都是出国，也不过是去马尔代夫或者是南极这样的旅游景点。。我听说像南极这样的地方，看看企鹅也都是处处受限制的。 就相当于这里的人来到南极就一直被管，这有什么好玩的呢？ 我个人感觉这种旅游景点其实环境和基建都没那么好，不能展现出人类工程的伟力。 而真正想要看看人类到底发展到什么地步呢？果然还是要去更加繁华的地带。这也是为什么我一直挺向往去深圳、上海或是北京这样的地方。 因为他们的人多，就更能清楚的知道自己是要走一条什么样的路。 也因此，我不太能理解那些凡要去乡下地方转的那些人。  某些程度上，我可能更加喜欢快节奏、快服务带来的生活的便利。如果住在大城市，而又有很多更大的公共空间，让自己的工作、阅读、休息、娱乐，全都是在公共空间完成的。 哪怕只是住一个小小的鸽子笼，就已经能满足我的想法了。 最近，我又终于去看了一下亚洲四小龙之一的香港。 那的确是相当豪华的一个地方，也让我有了一点旅游的想法，比如说去新加坡、去韩国。这应该是不错的。 
+
+话说，现在中国和台湾两地相当于两个政治实体，彼此之间互不相让。 如果是我想去台湾旅游的话，在现在的中国现行的出境制度下，是有可能的吗？台湾去中国又是怎样的情况呢？ 请你搜索一下相关信息。 
+* 泛函分析
+- 度量空间
+  所谓距离，应该是对于集合中两元素推导的一个非负的数字。
+  \(d:X\times X\rightarrow[0,\infty)\)
+  - 相等断定： \(d(x,y)=0 \Leftrightarrow x=y\)
+  - 对称性： \(d(x,y)=d(y,x)\)
+  - 三角不等式：\(d(x,y)\leq d(x,z) + d(y,z)\)
+- 度量的实例
+  - \(X=\mathbb{C}, d(x,y)=|x-y|\)。
+  - \(X=\mathbb{R}^{n},d(\vec{x},\vec{y})=||\vec{x}-\vec{y}||\) （欧几里德距离）
+  - \(X=\mathbb{R}^{n},d(\vec{x},\vec{y})=\text{max}_{i}(|x_{i}-y_{i}|)\) （切比雪夫距离）
+  - \(X \text{ any set} \neq \emptyset, d(x,y)=(\text{if } x = y \text{ then } 0 \text{ else } 1)\) 。
+- 开集和闭集
+  - 一个 \((X,d)\) 对定义了一个度量空间。
+    为其中每一个点 \(x\) ，定义半径为 \(\epsilon\)的邻域 \(B_{\epsilon}(x):=\{y\in X |d(x,y)\le \epsilon \}\)
+  - 集合 \(A\subseteq X\) 是开集，若 \(\forall x\in A, \exists \epsilon, B_{\epsilon}(x)\subseteq A\)。
+  - 集合 \(A\) 上的点 \(x\) 是界点，若 \(\forall \epsilon >0, B_{\epsilon}(x)\cap A \neq \emptyset \land B_{\epsilon}(x)\cap A^{c}\neq \emptyset\) 。
+    集合 \(A\) 的界点构成的集合记为 \(\partial A\) 。则开集也可以定义为 \(A\cap \partial A = \emptyset\) 。
+  - 可以想见，闭集 \(A\) 是包含所有界点的集合。也可以解释为其补集为一个开集。
+  - 集合 \(A\) 的闭包： \(\bar{A}:= A\cup\partial A\)。
+* TODO HGAME 2026 Writeup
+:PROPERTIES:
+:EXPORT_FILE_NAME: hgame-2026-writeup
+:ID:       b61f8b16-6d9f-4e1f-a25d-d28cc4422244
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "ox-hugo/_20260213-093151screenshot.png"
+#+end_src
+
+
+#+begin_quote
+It's V /period/, damn it!
+#+end_quote
+
+** Test NC
+*** 题目描述
+Just test your NetCat.
+
+尝试连接远程环境，并通过远程环境的shell获取flag。
+
+#+begin_quote
+PWN方向题目约定俗成的内容
+
+1. PWN方向的题目一般会通过一个TCP连接进行交互，被攻击的可执行程序的stdio会被重定向到这个TCP连接上。
+2. 常见的交互工具主要有两个，一个是NetCat，一般用于手动交互；另一个是pwntools，一般用于实现攻击脚本。
+3. 用户态PWN方向的题目的flag一般存在远程环境的/flag文件或与可执行文件相同目录下的flag文件中。
+4. 在PWN题目中，你需要利用赛题服务的漏洞实现远程代码执行（RCE），以此读取flag文件的内容。
+#+end_quote
+
+*** 解题思路
+:PROPERTIES:
+:ID:       9489727c-2419-4b2f-8abb-385b9151c348
+:END:
+没什么好说的，直接下载 ~netcat~ 即可。
+什么你说 Windows 怎么用 ~netcat~ ？ 用 [[https://scoop.sh][scoop]]。
+
+[[attachment:WindowsTerminal_7gAVDCfFyq.png]]
+*** Flag
+~hgame{Y0UR_c4n-coNNect-T0-The-r3mote_eNViR0nMEnt_T0_GEt_fl@g0}~
+** Classic
+*** 题目描述
+聪明的你肯定一下子就看出来了
+*** 解题思路
+:PROPERTIES:
+:ID:       a15f19ef-644b-4ff1-869d-d95550e31a14
+:END:
+该题更简单的做法是，注意到文本里面有 ~Hmnknèdi~ 的字符 ~è~ ，
+大概可以猜到这个单词表示维吉尼亚（Vigenère）。
+因此，用该已知明文对着密文薅，就能碰出密文的 Key： ~AMEHG~ 。
+这直接跳过了更难的 RSA 攻击。
+{{{sn(遇到这种古典密码的题目，请相信 [[https://dcode.fr][dcode.fr]] 。)}}}
+
+#+begin_example
+Aba Agnyjxxi xkinim yty rjv btzzpmkh wa Ookzpxlq; aw vue xlqmf hunjakhc cz 1553 tb sbq Awzfusq Fcandm Vmlwhmfs Edfxsvn, sql ls qmk qzgqv denqj Yhaqfare due to his 1586 improvements, leaving Bellaso wrongly credited for three centuries.  <br>It used a key to cycle through 26 Caesar alphabets like a deck of cards, earning it the title of "the unbreakable cipher."  <br>In the 19th century, Babbage exposed its periodic weakness, delivering a fatal blow that ended its two-century-long myth.  <br>anyway,I hope you would like classical cryptography。This is your flag:VIDAR{The Collision of the New and the Old}
+#+end_example
+
+如果你愿意看看这 RSA 是怎么破解的，原题加密代码在下方：
+他的高位 Leak 暗示了这道题是 *Coppersmith 攻击* 。
+该题 ~n~ 的位数约为 1024 位，而 ~p~ 还需还原 230 位，
+因为 \(230 \leq \frac{1}{4}\times 1024\) ，可以在多项式时间内还原出 ~p~ 。
+ 
+#+begin_src python
+from Crypto.Util.number import *
+from secret import flag
+p = getPrime(512)
+q = getPrime(512)
+n = p * q
+e = 65537
+leak = p >> 230
+m = bytes_to_long(flag)
+c = pow(m,e,n)
+print("n=",n)
+print("leak=",leak)
+print("c=",c)
+'''
+n= 103581608824736882681702548494306557458428217716535853516637603198588994047254920265300207713666564839896694140347335581147943392868972670366375164657970346843271269181099927135708348654216625303445930822821038674590817017773788412711991032701431127674068750986033616138121464799190131518444610260228947206957
+leak= 6614588561261434084424582030267010885893931492438594708489233399180372535747474192128
+c= 38164947954316044802514640871285562707869793354907165622336840432488893861610651450862702262363481097538127040490478908756416851240578677195459996252755566510786486707340107057971217557295217072867673485369358370289506549932119879791474279677563080377456592139035501163534305008864900509896586230830001710243
+'''
+#+end_src
+
+
+#+begin_src python
+# 将此代码复制到 SageMath 中运行 (例如 SageMathCell)
+from Crypto.Util.number import long_to_bytes
+
+# 1. 填入数据
+n = 103581608824736882681702548494306557458428217716535853516637603198588994047254920265300207713666564839896694140347335581147943392868972670366375164657970346843271269181099927135708348654216625303445930822821038674590817017773788412711991032701431127674068750986033616138121464799190131518444610260228947206957
+leak = 6614588561261434084424582030267010885893931492438594708489233399180372535747474192128
+c = 38164947954316044802514640871285562707869793354907165622336840432488893861610651450862702262363481097538127040490478908756416851240578677195459996252755566510786486707340107057971217557295217072867673485369358370289506549932119879791474279677563080377456592139035501163534305008864900509896586230830001710243
+e = 65537
+
+# 2. 构造多项式
+# 模数为 n
+P.<x> = PolynomialRing(Zmod(n)) 
+
+# 恢复 p 的高位。因为是右移230位泄露的，所以左移回去就是高位。
+p_high = leak << 230 
+
+# 我们寻找 p 的形式： p = p_high + x
+f = p_high + x
+
+# 3. 运行 Coppersmith 攻击 (关键调整在这里)
+# beta: 也就是 p 的大小相对于 n 的比例。p 是 n 的因子，p approx n^0.5，所以 beta=0.5
+# epsilon: 控制格的大小。越小越精确，但越慢。默认通常不够，这里设为 0.04
+print("Running optimized Coppersmith attack...")
+
+# 注意：我们是在模 n 下寻找 f(x) 的小根，使得 f(x) 与 n 有公因子 (即 p)
+roots = f.small_roots(X=2^230, beta=0.5, epsilon=0.04)
+
+if roots:
+    print("Root found:", roots[0])
+    p_recovered = p_high + Integer(roots[0])
+    
+    # 验证
+    if n % p_recovered == 0:
+        print("Success! p recovered.")
+        q = n // p_recovered
+        phi = (p_recovered - 1) * (q - 1)
+        d = inverse_mod(e, phi)
+        m = pow(c, d, n)
+        
+        try:
+            flag_key = long_to_bytes(m)
+            print("Recovered Key (RSA Plaintext):", flag_key)
+        except: 
+            print("Decryption failed to convert to bytes")
+    else:
+        print("Recovered p is incorrect.")
+else:
+    print("Still no roots found. Try decreasing epsilon further (e.g., 0.03).")
+
+#+end_src
+
+运行结果如下：
+{{{sn(虽然这的确和我们用 dcode.fr 碰出来的 key ~AMEHG~ 很像，但是不知道为什么还是有点差距。)}}}
+[[file:HGAME_2026_Writeup/_20260213-142339screenshot.png]]
+*** Flag
+~VIDAR{The Collision of the New and the Old}~
+** ezRSA
+*** 题目描述
+简单签个到
+
+#+name: server.py
+#+begin_src python
+import socketserver
+import logging
+import random
+import os
+import io
+from Crypto.Util.Padding import pad
+from Crypto.Util.number import *
+import base64
+
+flag = pad(os.environ.get("FLAG", "flag{fake_flag}").encode(), 127)
+
+HOST = '0.0.0.0'
+PORT = 10000
+
+menu="""1. Encrypt message
+2. Decrypt message
+3. Get flag
+Your choice > """
+
+class ezRSA(socketserver.StreamRequestHandler):
+    def handle(self):
+        global istream, ostream
+                
+        logging.info(f"connection from {self.client_address}")
+        istream = io.TextIOWrapper(self.rfile, encoding="UTF-8")
+        ostream = io.TextIOWrapper(self.wfile, encoding="UTF-8", write_through=True)
+
+        p = getPrime(512)
+        q = getPrime(512)
+        phi = (p - 1) * (q - 1)
+        e = random.getrandbits(50)
+        while GCD(e, phi) != 1:
+            e = random.getrandbits(50)
+
+        d = pow(e, -1, phi)
+        
+        n = p * q
+
+        safe = True
+
+        while True:
+            print(menu, end='', file=ostream)
+            try:
+                choice = int(istream.readline().strip())
+                if choice == 1:
+                    print('plz give me your plaintext:', file=ostream)
+                    plain = int(istream.readline().strip())
+
+                    print('and the bit you want to flip:', file=ostream)
+                    x = int(istream.readline().strip())
+
+                    cipher = pow(plain, e ^ (1 << x), n)
+                    cipher = long_to_bytes(cipher)
+                    
+                    if not safe:
+                        cipher = self.disguise(cipher)
+                    print(base64.b64encode(cipher).decode(), file=ostream)
+                elif choice == 2:
+                    print('plz give me your ciphertext:', file=ostream)
+                    cipher = int(istream.readline().strip())
+
+                    plain = pow(cipher, d, n)
+                    plain = long_to_bytes(plain)
+                    
+                    if not safe:
+                        plain = self.disguise(plain)
+                    print(base64.b64encode(plain).decode(), file=ostream)
+                elif choice == 3:
+                    secret = pow(bytes_to_long(flag), e, n)
+
+                    safe = False
+
+                    print(base64.b64encode(long_to_bytes(secret)).decode(), file=ostream)                    
+                    
+            except ValueError as e:
+                print("Invalid format.", file=ostream)
+                continue
+
+    def disguise(self, msg):
+        res = bytearray(msg)
+        mask = os.urandom(1)
+        for i in range(len(res)):
+            res[i] = res[i] ^ int.from_bytes(mask)
+        for i in range(len(msg) - 1, -1, -1):
+            res[i] = res[i] ^ int.from_bytes(mask)
+            mask = os.urandom(1)
+        return bytes(res)
+
+
+if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO)
+    with socketserver.TCPServer((HOST, PORT), ezRSA) as server:
+        logging.info(f"listening on {HOST}:{PORT}")
+        server.serve_forever()
+
+#+end_src
+*** 解题思路
+可行攻击链：先在 safe=True 阶段恢复 n,e，
+拿到 flag 密文后利用 disguise 只泄露最后 1 字节的缺陷，
+构造“256 进制分数位”恢复明文。
+
+请求 Get flag 拿到真实密文后，利用 disguise 的缺陷“最后 1 字节不被掩盖”，
+把解密 oracle 变成“泄露明文末字节”的 oracle。
+
+用乘法同态查询 Dec(c_flag * (256^k)^e mod n)，
+逐轮恢复 q_k=floor(256^k*m/n) 的 256 进制数字，并收缩区间直到唯一明文，
+最后按 127 字节 PKCS#7 去 padding 提取 flag。
+*** Flag
+~hgame{32Rs@-1s-ST1lI_pretty_e2,r1gHt?47654e}~
+** ezDLP
+*** 题目描述
+我觉得还是太简单了
+#+name:ezDLP-server.py
+#+begin_src python
+  from Crypto.Util.number import long_to_bytes, getPrime
+  from Crypto.Cipher import AES
+  from Crypto.Util.Padding import pad, unpad
+  from base64 import b64encode
+  import hashlib
+  from sage.all import *
+  from secret import getRandomMatrix
+
+  with open('flag.txt', 'rb') as f:
+      flag = pad(f.read(), AES.block_size)
+
+  # Want to factor n? I've already done it! Get it yourself.
+  a = Matrix(Zmod(n), getRandomMatrix()) # 
+  n = xxx
+
+  k = getPrime(1000)
+  b = a ** k # (ref:power_of_matrix)
+
+  data = [n, a, b]
+  save(data, "data.sobj")
+
+  key = hashlib.md5(long_to_bytes(k)).digest()
+
+  cipher = AES.new(key, AES.MODE_ECB)
+  ciphertext = cipher.encrypt(flag)
+
+  print(b64encode(ciphertext).decode())
+  # ieJNk5335o9lCy6Ar2XymrDy+HVHcQhikluNSra0kBafw1WDCyyuNPkLACeBsavy
+#+end_src
+
+*** 解题思路
+DLP 即 Discrete Logarithm Problem 离散对数问题。
+特别的，该题是在矩阵上进行了离散对数问题。
+代码[[(power_of_matrix)]]即是， \(B\equiv A^{k}\mod{n}\) 。
+
+其一，这 n 是一个合数，由题所述，出题人已经在 FactorDB 上把它分解了。
+这是两个约537比特的素数。从而可以用中国剩余定理求解。
+这是两个在有限域 \(\mathbb{F}_{p}\) 和 \(\mathbb{F}_{q}\) 上的计算。
+
+\[
+B \equiv A^{k}\mod p \\
+B \equiv A^{k}\mod q
+\]
+其二是把矩阵方程转变为标量方程，即通过将 A 对角化，
+剩下要做的只是求特征值的离散对数 \(\lambda_{B}=\lambda_{A}^{k} \mod p\)
+
+最后引入 Pohlig-Hellman 算法求出 K 值.
+对其中含 503-bit 大素因子的分支，
+只投影到光滑子群求 \(k \mod M\)，不直接解超大阶 DLP。
+意即，我只求 更小的因数的联立方程，
+然后再用中国剩余定理将它们合并做一个大方程
+
+具体而言，k 既是有在 \(\mathbb{F}_{p}\) 上的解，又有在 \(\mathbb{F}_{q}\) 上的解。
+加上矩阵分解出的两个特征值，为它提供了更多的方程，冗余性更大。
+这是该题可以使用 Pohlig-Hellman 算法的基础
+*** Flag
+~hgame{1s_m@trix_d1p_rEal1y_sImpLe??}~
+** Decision
+*** 题目描述
+*** 解题思路
+*** Flag
+** eezzDLP
+*** 题目描述
+*** 解题思路
+*** Flag
+** ezCurve
+*** 题目描述
+*** 解题思路
+*** Flag
+** Flux
+*** 题目描述
+*** 解题思路
+*** Flag
+** babyRSA
+*** 题目描述
+*** 解题思路
+*** Flag
+** 打好基础
+*** 题目描述
+*** 解题思路
+*** Flag
+** shiori不想找女友
+*** 题目描述
+*** 解题思路
+*** Flag
+** Inverst on Matrix
+*** 题目描述
+*** 解题思路
+*** Flag
+** [REDACTED]
+*** 题目描述
+*** 解题思路
+*** Flag
+** Vidar Token
+*** 题目描述
+*** 解题思路
+*** Flag
+** Heap1sEz
+*** 题目描述
+*** 解题思路
+*** Flag
+** steins;gate
+*** 题目描述
+*** 解题思路
+*** Flag
+** Producer and Consumer
+*** 题目描述
+*** 解题思路
+*** Flag
+** adrift
+*** 题目描述
+*** 解题思路
+*** Flag
+** Diary keeper
+*** 题目描述
+*** 解题思路
+*** Flag
+** IONOSTREAM
+*** 题目描述
+*** 解题思路
+*** Flag
+** gosick
+*** 题目描述
+*** 解题思路
+*** Flag
+** PVZ
+*** 题目描述
+*** 解题思路
+*** Flag
+** 看不懂的华容道
+*** 题目描述
+*** 解题思路
+*** Flag
+** Signal Storm
+*** 题目描述
+*** 解题思路
+*** Flag
+** Androuge
+*** 题目描述
+*** 解题思路
+*** Flag
+** VidarChall
+*** 题目描述
+*** 解题思路
+*** Flag
+** 衔尾蛇
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** NonceSense
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** Marionette
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** 魔理沙的魔法目录
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** Vidarshop
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** 博丽神社的绘马挂
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** MyMonitor
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** easyuu
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** baby-web?
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** ezCC
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** My Little Assistant
+*** 题目描述
+*** 解题思路
+*** Flag
+
+** 《文文。新闻》
+*** 题目描述
+*** 解题思路
+*** Flag
+* TODO AutoCTF in 2026：利用 AI Agent 速通 CTF
+:PROPERTIES:
+:EXPORT_FILE_NAME: ctf-autoplay
+:ID:       cf7faaf4-b3b0-4fea-8c2f-dcc4cab2502a
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "我在一个新生赛级别的CTF上，用 AI agent 一人 AK 了全方向。（脚本小子 Pro Max，确信）"
+  hero = "/ox-hugo/_20260214-090116screenshot.png"
+#+end_src
+
+
+我在一个新生赛级别的CTF上，用 AI agent 一人 AK 了全方向。
+以下是 AK 题目的建议。
+
+1. 为当前的 agent 提供好的环境，它自己知道怎么用。
+   比如 Windows 的命令行一定要配好，scoop + uv 是神器；
+   如果使用 Windows，则必要配置 WSL，可选 Kali-linux。
+   {{{sn(关于具体怎么配置 CTF 的环境，请看这篇文章。)}}}
+
+   其次则是 MCP 服务器，最重要的比如 [[https://github.com/mrexodia/ida-pro-mcp][IDA Pro MCP]] 让 agent 用上最强反编译工具，
+   或是引入 [[https://github.com/Wh0am123/MCP-Kali-Server][MCP-Kali-Server]] 打 Web 题，包括扫端口、扫路径、爆破字典等都很方便。
+   {{{sn(后者现已加入 [[https://www.kali.org/tools/mcp-kali-server/][Kali 官方安全仓库]]豪华午餐。)}}}
+   
+2. 遇到很难的问题，用英文问问题。
+   这也包括让 agent 写文档，总结当前进度，用英文方便交接上下文。
+   {{{sn(一段开始做题的 prompt 示例。)}}}
+   #+begin_example
+I am now working on a CTF problem with the direction of Web. The name of this problem is "baby-web?", given the problem description in `chall.md` and an attachment file `upload_handler.php`, and we also have opened the remote container in `1.116.118.188:31785`. Please try to interact with this remote container and capture the flag. You may use the WSL Kali-Linux in this computer to interact with the remote container. I assume this problem is an original problem, so you won't need to search its writeup on the internet. I also have record the current progress of solving this problem, and you can refer it in `context.md`.
+   #+end_example
+   因为代码和等等材料都是英文的，
+   有时候哪怕一直用中文问题，最后他也会拐回到英文上。
+3. 使用 agent 做题时， Codex 等等“道德感强”的先进模型有可能会哈气，拒绝回答。
+   你可以尝试更换其他模型，或者在历史模型里挑一个更早的模型，不太会有很多道德感。
+   最有实力的当然是自部署的本地大模型，规避任何道德限制。
+   {{{sn(到最后你要参加线下赛，这时候就不一定有大模型来给你解题了，比如只能携带限量的几张光盘内的数据等等，或是像 ICPC 一样，带 25 张 A4 纸以内的代码。如果你没有显卡跑本地大模型，那还是做不了题。)}}}
+
+   然而[[https://rentry.org/recommended-models][开源的模型]]在当前（2026年1月）没有那么强的能力，
+   开源界的顶流仍然还是国产 DeepSeek，GLM 和 Qwen。
+   在拿到经费之前，我以为实在难以考虑开源模型，
+   当前我能想到最好的结果就是拿 Qwen3 Coder 30B (24GB) 来跑内存里做题。
+
+4. 做好 prompt 工程，给他提供足够多的信息，让他明白怎么交互。
+   实际上最强的模型，你只需要把信息给到它一次，它自己就能把题做出来。
+5. 如果 AI 停住，你要知道现在能做什么，仍然是很重要的。
+   这其实仍然要求你熟悉 CTF 考点，
+   关键是 *知道有什么攻击方法* ，比具体怎么搞重要得多得多。
+   如果只是让 AI 盲目的找思路的话，的确能做，但是很浪费 token。
+   并且现在 AI 的性能和 token 是不可持续的，大模型的性能巅峰已经接近了，
+   以前更像是企业烧投资人的钱大量补贴砸下来用的廉价 API。
+   
+   这就像在 AI 时代写算法题一样，
+   具体怎么写不重要，但知道有个复杂度更低的算法很重要。
+   到最后，高手利用 AI agent 的比拼，就变成谁能挖掘最细微的考点。
+   如果你真的不熟悉考点，那么能发现可疑之处也很重要。
+   请记住，AI 总是只能死记硬背的记住它看过的东西，
+   而刚好很多 CTF 也只是走流程的解题，所以 AI 很容易解它们。
+
+
+
+然而 AI 给你做题的好处，是它的能力已经足以写出很好的 writeup。
+你跟着懂行的人学习是最快的；因为 CTF wiki 恐怕已经年久失修，上面的东西都语焉不详。
+
+
+* Footnotes
+[fn:1] https://github.com/kepano/40-questions/blob/master/translations/zh-hans/year.md

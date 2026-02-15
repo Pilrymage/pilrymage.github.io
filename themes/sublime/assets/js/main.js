@@ -65,12 +65,13 @@
 
   function enhanceCopy(codeEl) {
     const pre = codeEl.closest("pre");
-    if (!pre || pre.dataset.copyReady === "true") {
+    const container = codeEl.closest(".highlight") || pre;
+    if (!container || container.dataset.copyReady === "true") {
       return;
     }
 
-    pre.dataset.copyReady = "true";
-    pre.classList.add("code-block");
+    container.dataset.copyReady = "true";
+    container.classList.add("code-block");
 
     const button = document.createElement("button");
     button.type = "button";
@@ -110,7 +111,7 @@
       }
     });
 
-    pre.appendChild(button);
+    container.appendChild(button);
   }
 
   function initActiveToc() {
@@ -210,7 +211,18 @@
     initCollapsibleToc();
     initActiveToc();
 
-    const codeBlocks = Array.from(document.querySelectorAll("pre code"));
+    const codeBlocks = Array.from(document.querySelectorAll("pre code")).filter((codeEl) => {
+      if (!codeEl) {
+        return false;
+      }
+      // When Hugo/Chroma renders line numbers, it emits a separate <pre><code> column
+      // without language metadata. Exclude that column to avoid duplicate copy buttons.
+      if (codeEl.dataset && codeEl.dataset.lang) {
+        return true;
+      }
+      const className = typeof codeEl.className === "string" ? codeEl.className : "";
+      return /\blanguage-/.test(className);
+    });
 
     if (enableHighlight && window.hljs) {
       codeBlocks.forEach((block) => window.hljs.highlightElement(block));

@@ -1,4 +1,5 @@
 {{ define "main" }}
+  {{ $pages := .RegularPagesRecursive }}
   <section class="content-section">
     <header class="content-section__header">
       <h1>{{ .Title }}</h1>
@@ -7,7 +8,7 @@
       {{ end }}
     </header>
     <ul class="post-list__items">
-      {{ range .Pages.ByDate.Reverse }}
+      {{ range $pages.ByDate.Reverse }}
         <li>
           <a class="post-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
           <div class="post-meta">

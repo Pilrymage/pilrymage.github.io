@@ -10,41 +10,86 @@
 :EXPORT_FILE_NAME: template
 :END:
 #+begin_src toml :front_matter_extra t
-  media_type =  "drama" # 作品类型
-  # creator = "Outkast" # 创作者
-  # creator_label = "LaFace Records" # 厂牌
-  release_date = "1998" # 作品发行/上映日期
-  score = 8.5 # 分数
-
-  genres = ["historical"]
-  recommended = true
   kicker = ""
-  [cover]
-  image = ""
-  hero = 
+  hero = "/ox-hugo/template.png"
 #+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
 * TODO Pizza Tower
 :PROPERTIES:
 :EXPORT_FILE_NAME: pizza-tower
 :END:
 #+begin_src toml :front_matter_extra t
-  date = 2025-08-27 # 评分时间
-  media_type =  "game" # 作品类型
-  creator = "Tour De Pizza" # 创作者
-  creator_label = "Tour De Pizza" # 厂牌
-  release_date = "2023" # 作品发行/上映日期
-  score = 8.5 # 分数
-
-  genres = ["platform", "action"]
-  recommended = true
-  recommendations = []
-  summary = ""
-  [cover]
   image = "https://ptpimg.me/sgy6n3.jpg"
   target = "https://store.steampowered.com/app/2231450/Pizza_Tower/"
 #+end_src
 
-Under construction...
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Doom Eternal
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
 * TODO DOOM (2016)
 :PROPERTIES:
 :EXPORT_FILE_NAME: doom-2016
@@ -164,6 +209,14 @@ Under construction...
   image = "https://ptpimg.me/ftr5u4.jpg"
   target = "https://store.steampowered.com/app/12110/Grand_Theft_Auto_Vice_City/"
 #+end_src
+* TODO Grand Theft Auto V
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
 * TODO Doom + Doom II
 :PROPERTIES:
 :EXPORT_FILE_NAME: doom-doom-ii
@@ -224,6 +277,34 @@ Under construction...
   image = "https://ptpimg.me/cehx62.jpg"
   target = "https://store.steampowered.com/app/367520/Hollow_Knight/"
 #+end_src
+* TODO Hollow Knight Silksong
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
 * TODO Half-Life
 :PROPERTIES:
 :EXPORT_FILE_NAME: half-life
@@ -284,21 +365,263 @@ Under construction...
   image = "https://ptpimg.me/i2s203.jpg"
   target = "https://store.steampowered.com/app/620/Portal_2/"
 #+end_src
-* TODO Template
+* TODO Castlevania: Symphony of the Night
 :PROPERTIES:
 :EXPORT_FILE_NAME: template
 :END:
 #+begin_src toml :front_matter_extra t
-  media_type =  "drama" # 作品类型
-  # creator = "Outkast" # 创作者
-  # creator_label = "LaFace Records" # 厂牌
-  release_date = "1998" # 作品发行/上映日期
-  score = 8.5 # 分数
-
-  genres = ["historical"]
-  recommended = true
   kicker = ""
-  [cover]
-  image = ""
-  hero = 
+  hero = "/ox-hugo/template.png"
 #+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Undertale
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Deltarune
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Ace Attorney
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Mario Kart 8
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Nine Sols
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Pokemon Red/Green/Blue
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Cuphead
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
+* TODO Super Metroid
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+* TODO Metroid Prime
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+# 机制玩法
+# 核心循环 core loop：玩家绝大部分时间在做的事
+# 交互手感 interaction & control
+# 关卡设计 level design：地图引导性、设计，反馈感
+# 系统深度 system depth：可挖掘的部分
+
+# 叙事体验
+# 叙事手段 storytelling：显性叙事、碎片化叙事 environmental storytelling
+# 角色塑造 Character Arc
+# 叙事与玩法的结合 Ludonarrative
+
+# 视听语言
+# 美术风格 Art style
+# 音乐音效 Audio
+# 技术表现
+
+# 形而上，主题与独创性
+# 核心主题 Theme
+# 创新点 Innovation
+# 情感体验 Emotional Impact
