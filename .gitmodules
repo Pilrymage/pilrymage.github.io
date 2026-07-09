@@ -1,0 +1,3 @@
+[submodule "themes/sublime"]
+	path = themes/sublime
+	url = https://github.com/Pilrymage/blog-theme.git
