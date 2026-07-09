@@ -65,8 +65,8 @@ Key settings from `hugo.toml`:
 - `[markup.goldmark.renderer] unsafe = true` — allows raw HTML in Markdown.
 - `[markup.goldmark.extensions.passthrough]` — enables `\( \)`, `\[ \]`, `$$ $$` passthrough for MathJax.
 - `[markup.highlight]` — code fences, line numbers, table-based line numbers.
-- `outputs.home = ["HTML", "RSS", "JSON"]` — generates `index.json` for search.
-- Custom taxonomies: `genre = "genres"`, `recommendation = "recommendations"`.
+- Standard `tags` taxonomy is the only discovery mechanism; the site uses Hugo's native `/tags` page instead of a custom search.
+- No custom taxonomies or `index.json` output; the old `genre`/`recommendation` taxonomies and client-side search were removed.
 
 ## Theme architecture
 
@@ -76,14 +76,12 @@ Theme files live under `themes/sublime/`.
 
 - `layouts/_default/baseof.html` — the active base template for all pages. It defines the two-sidebar layout (primary navigation sidebar + context sidebar), loads CSS/JS, SEO, MathJax, and highlight.js.
 - `layouts/baseof.html` — older, simpler base template. It is **shadowed** by `layouts/_default/baseof.html` because Hugo resolves `_default/baseof.html` before `baseof.html`. Do not assume the root `baseof.html` is used.
-- `layouts/_default/single.html` — default single-page layout (posts, reviews, standalone pages).
-- `layouts/page.html` — standalone pages (`about.md`, `search.md`, etc.). Similar to `single.html` but without prev/next navigation.
-- `layouts/home.html` — homepage feed mixing `posts` and `reviews` sections, paginated.
-- `layouts/section.html` — generic section list (e.g., taxonomy lists not otherwise customized).
-- `layouts/posts/list.html` — archive page for `/posts`, grouped by tags and year.
-- `layouts/search.html` — search page template; relies on `layout = "search"` in front matter.
+- `layouts/_default/single.html` — default single-page layout (posts and standalone pages).
+- `layouts/page.html` — standalone pages (`about.md`, etc.). Similar to `single.html` but without prev/next navigation.
+- `layouts/home.html` — homepage feed for the `posts` section only, paginated.
+- `layouts/section.html` — generic section and taxonomy list.
 - `layouts/taxonomy.html` and `layouts/term.html` — minimal taxonomy/term listings.
-- `layouts/index.json` — search index output.
+- Removed: `layouts/search.html`, `layouts/posts/list.html`, `layouts/index.json`, and any reviews-specific templates.
 
 ### Partials
 
@@ -102,7 +100,7 @@ Theme files live under `themes/sublime/`.
 
 - `assets/css/main.css` — single plain-CSS file loaded via Hugo Pipes.
 - `assets/js/main.js` — sidebar toggles, TOC active state, collapsible TOC, code-block enhancements (copy button, language badge, collapse >5 lines, line highlight on hash change), and highlight.js integration.
-- `assets/js/search.js` — search page logic: loads `index.json`, debounces input, performs substring search, renders snippets.
+- `assets/js/search.js` — removed along with the search page and `index.json`.
 
 ## Content front-matter conventions
 
@@ -119,18 +117,17 @@ Common fields observed in posts:
   - fallbacks: `heroImage`, `featured_image`, `image`
 - `cover` / `cover.hero` — additional hero image source checked by `article-header.html`.
 - `tags`
-- `categories`
-- `genres` (custom taxonomy)
-- `recommended = true/false` (custom taxonomy)
-- `media_type`, `creator`, `creator_label`, `release_date`, `score` — review-specific fields used in review archetypes.
+- `categories` (unused but tolerated; planned for removal)
+- `genres` and `recommended` were removed as custom taxonomies
+- `media_type`, `creator`, `creator_label`, `release_date`, `score` — review-specific fields are obsolete since the reviews section was removed
 
-The home page uses a badge map keyed by section (`posts` → "想法", `reviews` → "评论"). Adding new top-level sections to the home feed requires updating the `$badgeMap` in `layouts/home.html`.
+The homepage feed now only includes the `posts` section; the old `reviews` section and its badge were removed.
 
-## Search
+## Discovery
 
-- Search is **enabled** via `params.features.search = true`.
-- Search config under `params.search` controls `indexURL`, `minLength`, `debounce`, `maxResults`.
-- `params.fuseOpts` exists in config but is **not consumed by the theme**. The current search implementation in `assets/js/search.js` does a simple case-insensitive substring match across title/summary/content/tags. Do not change `fuseOpts` expecting different ranking behavior unless you also refactor `search.js` to use Fuse.js.
+- The site no longer has a custom search page or `index.json`.
+- Article discovery is done through Hugo's native `/tags` taxonomy page (`layouts/taxonomy.html` / `layouts/term.html`).
+- The top navigation only exposes **文章** (home) and **关于（英文版）**.
 
 ## Gotchas and non-obvious patterns
 
@@ -152,7 +149,7 @@ The home page uses a badge map keyed by section (`posts` → "想法", `reviews`
 - GitHub Actions workflow: `.github/workflows/hugo.yaml`.
 - Triggered on pushes to `master` and via `workflow_dispatch`.
 - Builds with `hugo --gc --minify --baseURL "<pages-base-url>/"` and deploys the `public/` directory to GitHub Pages using `actions/deploy-pages@v4`.
-- The workflow uses `submodules: recursive`, although the repo currently consumes the theme as a local directory, not a submodule.
+- The workflow uses `submodules: recursive`; the theme is consumed as a Git submodule at `themes/sublime`.
 
 ## Local development checklist
 
