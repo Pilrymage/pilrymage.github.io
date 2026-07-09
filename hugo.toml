@@ -28,37 +28,14 @@ hasCJKLanguage = true
   url = "about"
   weight = 20
 
-[[menu.main]]
-  name = "归档"
-  url = "posts"
-  weight = 30
-
-[[menu.main]]
-  name = "评论"
-  url = "reviews"
-  weight = 40
-
-[[menu.main]]
-  name = "搜索"
-  url = "search"
-  weight = 50
-
- 
 [params]
   math = true
 
   [params.features]
-    search = true
     analytics = false
     seo = true
     syntaxHighlight = true
     copyCode = true
-
-  [params.search]
-    indexURL = "index.json"
-    minLength = 2
-    debounce = 180
-    maxResults = 30
 
   [params.analytics]
     provider = "gtag"
@@ -86,22 +63,7 @@ hasCJKLanguage = true
     name = "Telegram"
     url = "https://t.me/wugwugs"
   
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.4
-    keys = ["title", "permalink", "summary", "content"]
-  
   
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
-  
-[taxonomies]
-  genre = "genres"
-  recommendation = "recommendations"
-
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
