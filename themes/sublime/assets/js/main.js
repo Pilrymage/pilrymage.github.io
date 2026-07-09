@@ -114,6 +114,216 @@
     container.appendChild(button);
   }
 
+  function getCodeLang(codeEl) {
+    if (!codeEl) {
+      return "text";
+    }
+    const dataLang = codeEl.dataset && typeof codeEl.dataset.lang === "string" ? codeEl.dataset.lang : "";
+    if (dataLang) {
+      return String(dataLang).trim().toLowerCase();
+    }
+    const className = typeof codeEl.className === "string" ? codeEl.className : "";
+    const match = className.match(/\blanguage-([^\s]+)/);
+    if (match && match[1]) {
+      return String(match[1]).trim().toLowerCase();
+    }
+    return "text";
+  }
+
+  function enhanceLangLabel(codeEl) {
+    const pre = codeEl.closest("pre");
+    const container = codeEl.closest(".highlight") || pre;
+    if (!container || container.dataset.langReady === "true") {
+      return;
+    }
+
+    container.dataset.langReady = "true";
+    container.classList.add("code-block", "code-block--has-lang");
+
+    const lang = getCodeLang(codeEl) || "text";
+    const badge = document.createElement("div");
+    badge.className = "code-block__lang";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = lang;
+    container.appendChild(badge);
+  }
+
+  function enhanceCollapse(codeEl) {
+    const pre = codeEl.closest("pre");
+    const container = codeEl.closest(".highlight") || pre;
+    if (!container || container.dataset.collapseReady === "true") {
+      return;
+    }
+
+    const text = codeEl.textContent || "";
+    let lines = text.split("\n").length;
+    if (text.endsWith("\n")) {
+      lines -= 1;
+    }
+    if (lines <= 5) {
+      container.dataset.collapseReady = "true";
+      return;
+    }
+
+    // Mark once to avoid duplicate toggles even if multiple code nodes are inside.
+    container.dataset.collapseReady = "true";
+    container.classList.add("code-block--collapsible", "code-block--collapsed");
+
+    // The scrollable element is:
+    // - <pre> itself for plain fences
+    // - direct child <pre> or <div> for Chroma (.highlight)
+    let scroller = container;
+    if (container.classList.contains("highlight")) {
+      scroller = container.firstElementChild || container;
+    }
+
+    const style = window.getComputedStyle(codeEl);
+    const fontSize = parseFloat(style.fontSize) || 16;
+    let lineHeight = parseFloat(style.lineHeight);
+    if (!Number.isFinite(lineHeight)) {
+      // Approximate "normal"
+      lineHeight = 1.65 * fontSize;
+    }
+
+    const sStyle = window.getComputedStyle(scroller);
+    const padTop = parseFloat(sStyle.paddingTop) || 0;
+    const padBottom = parseFloat(sStyle.paddingBottom) || 0;
+    const collapsedHeight = Math.ceil(padTop + padBottom + lineHeight * 5);
+    container.style.setProperty("--code-collapsed-height", `${collapsedHeight}px`);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "code-block__toggle";
+    button.setAttribute("aria-expanded", "false");
+    button.textContent = "展开";
+    button.addEventListener("click", () => {
+      const collapsed = container.classList.toggle("code-block--collapsed");
+      button.setAttribute("aria-expanded", String(!collapsed));
+      button.textContent = collapsed ? "展开" : "收起";
+    });
+
+    container.appendChild(button);
+  }
+
+  function findPrimaryCodeEl(container) {
+    if (!container) {
+      return null;
+    }
+    // Prefer the actual code column (it has language metadata).
+    return (
+      container.querySelector("pre code[data-lang]") ||
+      container.querySelector("pre code[class*='language-']") ||
+      container.querySelector("pre code")
+    );
+  }
+
+  function clearActiveCodeLine(container) {
+    if (!container) {
+      return;
+    }
+    container.querySelectorAll(".code-lineno--active").forEach((el) => el.classList.remove("code-lineno--active"));
+    container.querySelectorAll(".code-line--active").forEach((el) => el.classList.remove("code-line--active"));
+  }
+
+  function applyCodeLineClass(container, lineNo, className) {
+    if (!container || !lineNo || lineNo <= 0) {
+      return null;
+    }
+    const codeEl = findPrimaryCodeEl(container);
+    if (!codeEl) {
+      return null;
+    }
+
+    let spans = Array.from(codeEl.children).filter(
+      (node) => node && node.nodeType === 1 && node.tagName === "SPAN" && node.style && node.style.display === "flex"
+    );
+    if (spans.length === 0) {
+      spans = Array.from(codeEl.children).filter((node) => node && node.nodeType === 1 && node.tagName === "SPAN");
+    }
+
+    const lineEl = spans[lineNo - 1] || null;
+    if (lineEl && className) {
+      lineEl.classList.add(className);
+    }
+    return lineEl;
+  }
+
+  function parseLineNumberFromAnchorId(id) {
+    if (typeof id !== "string" || !id) {
+      return null;
+    }
+    const match = id.match(/-(\d+)$/);
+    if (!match) {
+      return null;
+    }
+    const n = Number(match[1]);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  }
+
+  function ensureExpanded(container) {
+    if (!container || !container.classList.contains("code-block--collapsible")) {
+      return;
+    }
+    if (!container.classList.contains("code-block--collapsed")) {
+      return;
+    }
+    container.classList.remove("code-block--collapsed");
+    const toggle = container.querySelector(".code-block__toggle");
+    if (toggle) {
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.textContent = "收起";
+    }
+  }
+
+  function highlightLineAnchorFromLocation() {
+    const hash = typeof window.location.hash === "string" ? window.location.hash : "";
+    if (!hash || hash.length < 2) {
+      return;
+    }
+
+    const id = decodeURIComponent(hash.slice(1));
+    if (!id) {
+      return;
+    }
+
+    const anchorEl = document.getElementById(id);
+    if (!anchorEl) {
+      return;
+    }
+
+    const container = anchorEl.closest(".highlight") || anchorEl.closest("pre");
+    if (!container) {
+      return;
+    }
+
+    clearActiveCodeLine(container);
+
+    // Left: line number anchor (generated by Chroma when anchorlinenos=true)
+    anchorEl.classList.add("code-lineno--active");
+
+    const lineNo = parseLineNumberFromAnchorId(id);
+    let lineEl = null;
+
+    if (lineNo) {
+      lineEl = applyCodeLineClass(container, lineNo, "code-line--active");
+    }
+
+    // If the target is below the fold, auto-expand so the highlight is visible.
+    if (lineNo && lineNo > 5) {
+      ensureExpanded(container);
+    }
+
+    // Ensure it becomes visible inside the scroll container.
+    const target = lineEl || anchorEl;
+    window.setTimeout(() => {
+      try {
+        target.scrollIntoView({ block: "center", inline: "nearest" });
+      } catch (_) {
+        // Ignore older browsers.
+      }
+    }, 0);
+  }
+
   function initActiveToc() {
     const tocLinks = Array.from(document.querySelectorAll(".context-panel__toc a[href^='#']"));
     if (tocLinks.length === 0) {
@@ -228,9 +438,19 @@
       codeBlocks.forEach((block) => window.hljs.highlightElement(block));
     }
 
+    // Always show language label for fenced code blocks.
+    codeBlocks.forEach(enhanceLangLabel);
+
     if (enableCopy) {
       codeBlocks.forEach(enhanceCopy);
     }
+
+    // Always enable collapsing for long code blocks.
+    codeBlocks.forEach(enhanceCollapse);
+
+    // Highlight a line when navigating to Chroma's line anchors (anchorlinenos=true).
+    highlightLineAnchorFromLocation();
+    window.addEventListener("hashchange", highlightLineAnchorFromLocation);
   }
 
   if (document.readyState === "loading") {

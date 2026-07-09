@@ -4,161 +4,79 @@
   {{ $sorted := $entries.ByDate.Reverse }}
   {{ $paginator := .Paginate $sorted 10 }}
   {{ $total := len $entries }}
-  <section class="feed">
-    <header class="feed__header">
-      <div>
-        <p class="feed__subhead">最新更新</p>
-        <h1 class="feed__title">近期文章</h1>
-      </div>
-      <span class="feed__count">{{ $total }} 篇</span>
-    </header>
-    {{ if not (gt $total 0) }}
-      <p class="empty-copy">暂无文章，稍后再来看看。</p>
-    {{ else }}
-      <div class="feed__list">
-        {{ $badgeMap := dict
-          "posts" (dict "label" "想法" "class" "badge-idea")
-          "reviews" (dict "label" "评论" "class" "badge-review")
-        }}
-        {{ range $paginator.Pages }}
-          {{ $section := .Section }}
-          {{ $badgeMeta := index $badgeMap $section }}
-          {{ $badgeClass := default "badge-default" (and $badgeMeta (index $badgeMeta "class")) }}
-          {{ $badgeLabel := default (title $section) (and $badgeMeta (index $badgeMeta "label")) }}
-          {{ $hero := "" }}
-          {{ with .Params.hero }}
-            {{ if (reflect.IsMap .) }}
-              {{ with or .image .src .url }}
-                {{ $hero = . }}
-              {{ end }}
-            {{ else }}
-              {{ $hero = relURL . }}
-            {{ end }}
-          {{ end }}
-          {{ if and (eq $hero "") (.Params.heroImage) }}
-            {{ $hero = .Params.heroImage }}
-          {{ end }}
-          {{ if and (eq $hero "") (.Params.featured_image) }}
-            {{ $hero = .Params.featured_image }}
-          {{ end }}
-          {{ if and (eq $hero "") (.Params.image) }}
-            {{ $hero = .Params.image }}
-          {{ end }}
-          {{ $summary := "" }}
-          {{ with .Params.kicker }}
-            {{ $summary = . }}
-          {{ end }}
-          {{ if and (eq $summary "") (.Params.summary) }}
-            {{ $summary = .Params.summary }}
-          {{ end }}
-          {{ if and (eq $summary "") (.Params.description) }}
-            {{ $summary = .Params.description }}
-          {{ end }}
-          {{ if eq $summary "" }}
-            {{ $summary = (.Summary | plainify) | truncate 128 }}
-          {{ end }}
-          {{ $entryClass := "feed-card" }}
-          {{ if $hero }}
-            {{ $entryClass = printf "%s %s" $entryClass "feed-card--has-thumb" }}
-          {{ else }}
-            {{ $entryClass = printf "%s %s" $entryClass "feed-card--no-thumb" }}
-          {{ end }}
-          <a class="{{ $entryClass }}" href="{{ .RelPermalink }}" role="article" aria-label="阅读 {{ .Title }}">
-            <div class="feed-card__body">
-              <div class="feed-card__eyebrow">
-                <span class="feed-card__badge {{ $badgeClass }}">{{ $badgeLabel }}</span>
-                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-                <span>·</span>
-                <span>{{ printf "%d 字" .WordCount }}</span>
-              </div>
-              <h2 class="feed-card__title">{{ .Title }}</h2>
-              {{ with $summary }}
-                <p class="feed-card__summary">{{ . }}</p>
-              {{ end }}
-              <div class="feed-card__meta">
-                {{ with .Params.tags }}
-                  <div class="feed-card__tags">
-                    {{ range first 3 . }}
-                      <span>{{ . }}</span>
-                    {{ end }}
-                  </div>
-                {{ end }}
-              </div>
-            </div>
-            {{ if $hero }}
-              <div class="feed-card__thumb" aria-hidden="true">
-                <img src="{{ $hero }}" alt="" loading="lazy">
-              </div>
-            {{ end }}
-          </a>
-        {{ end }}
-      </div>
-      {{ if gt $paginator.TotalPages 1 }}
-        <nav class="feed-pager" aria-label="分页">
-          <ul class="feed-pager__list">
-            <li>
-              {{ with $paginator.Prev }}
-                <a class="feed-pager__link feed-pager__link--nav" href="{{ .URL }}">上一页</a>
-              {{ else }}
-                <span class="feed-pager__link feed-pager__link--nav is-disabled">上一页</span>
-              {{ end }}
-            </li>
-            {{ range $p := $paginator.Pagers }}
-              <li>
-                {{ if eq $p.PageNumber $paginator.PageNumber }}
-                  <span class="feed-pager__link is-active">{{ $p.PageNumber }}</span>
-                {{ else }}
-                  <a class="feed-pager__link" href="{{ $p.URL }}">{{ $p.PageNumber }}</a>
-                {{ end }}
-              </li>
-            {{ end }}
-            <li>
-              {{ with $paginator.Next }}
-                <a class="feed-pager__link feed-pager__link--nav" href="{{ .URL }}">下一页</a>
-              {{ else }}
-                <span class="feed-pager__link feed-pager__link--nav is-disabled">下一页</span>
-              {{ end }}
-            </li>
-          </ul>
-        </nav>
-      {{ end }}
-    {{ end }}
-  </section>
-{{ end }}
+  {{ $homeInfo := .Site.Params.homeInfoParams | default dict }}
 
-{{ define "context_sidebar" }}
-  {{ $homeInfo := .Site.Params.homeInfoParams }}
-  {{ $titleRaw := plainify .Site.Title }}
-  {{ $titleClean := trim $titleRaw " \t\r\n" }}
-  {{ $initial := default "S" (printf "%.1s" $titleClean) }}
-  <div class="home-sidebar">
-    <section class="home-sidebar__card home-sidebar__card--profile">
-      <div class="home-sidebar__brand">
-        <div class="home-sidebar__avatar">{{ $initial }}</div>
-        <div>
-          <p class="home-sidebar__title">{{ .Site.Title }}</p>
-          {{ with $homeInfo.Title }}
-            <p class="home-sidebar__subtitle">{{ . }}</p>
-          {{ end }}
-        </div>
-      </div>
+  <div class="home-index">
+    <header class="home-index__header">
+      <h1 class="home-index__title">Index</h1>
       {{ with $homeInfo.Content }}
-        <div class="home-sidebar__intro">{{ . | markdownify }}</div>
-      {{ else }}
-        <p class="home-sidebar__intro">{{ .Site.Params.description }}</p>
+        <div class="home-index__intro">
+          {{ . | markdownify }}
+        </div>
       {{ end }}
-    </section>
-    <section class="home-sidebar__card">
-      <p class="home-sidebar__label">社交</p>
-      {{ with .Site.Params.socialIcons }}
-        <ul class="home-sidebar__social">
-          {{ range . }}
-            <li><a href="{{ .url }}" target="_blank" rel="me noopener">{{ .name }}</a></li>
+    </header>
+
+    {{ with $homeInfo.Content }}
+      <aside class="home-index__notice">
+        <p>这里是一份精选文章的索引。如果是第一次来访，可以从 <a href="{{ "/posts" | relLangURL }}">归档</a> 浏览全部内容。</p>
+      </aside>
+    {{ end }}
+
+    <section class="home-section" aria-labelledby="recent-heading">
+      <h2 class="home-section__title" id="recent-heading">Most Recent</h2>
+      {{ if not (gt $total 0) }}
+        <p class="home-empty">暂无文章，稍后再来看看。</p>
+      {{ else }}
+        <ul class="home-list">
+          {{ range $paginator.Pages }}
+            <li class="home-list__item">
+              <time class="home-list__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+              <a class="home-list__title" href="{{ .RelPermalink }}" aria-label="阅读 {{ .Title }}">{{ .Title }}</a>
+              {{ with .Params.tags }}
+                <div class="home-list__tags">
+                  {{ range first 4 . }}
+                    <span>{{ . }}</span>
+                  {{ end }}
+                </div>
+              {{ end }}
+            </li>
           {{ end }}
         </ul>
-      {{ else }}
-        <p class="home-sidebar__muted">暂无社交链接。</p>
+
+        {{ if gt $paginator.TotalPages 1 }}
+          <nav class="home-pager" aria-label="分页">
+            <ul class="home-pager__list">
+              <li>
+                {{ with $paginator.Prev }}
+                  <a class="home-pager__link home-pager__link--nav" href="{{ .URL }}">上一页</a>
+                {{ else }}
+                  <span class="home-pager__link home-pager__link--nav is-disabled">上一页</span>
+                {{ end }}
+              </li>
+              {{ range $p := $paginator.Pagers }}
+                <li>
+                  {{ if eq $p.PageNumber $paginator.PageNumber }}
+                    <span class="home-pager__link is-active">{{ $p.PageNumber }}</span>
+                  {{ else }}
+                    <a class="home-pager__link" href="{{ $p.URL }}">{{ $p.PageNumber }}</a>
+                  {{ end }}
+                </li>
+              {{ end }}
+              <li>
+                {{ with $paginator.Next }}
+                  <a class="home-pager__link home-pager__link--nav" href="{{ .URL }}">下一页</a>
+                {{ else }}
+                  <span class="home-pager__link home-pager__link--nav is-disabled">下一页</span>
+                {{ end }}
+              </li>
+            </ul>
+          </nav>
+        {{ end }}
       {{ end }}
     </section>
+
+    <footer class="home-index__footer">
+      <p>查看全部文章请访问 <a href="{{ "/posts" | relLangURL }}">归档</a>。</p>
+    </footer>
   </div>
 {{ end }}

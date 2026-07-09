@@ -1,4 +1,6 @@
 #+hugo_base_dir: ../
+#+LATEX_HEADER: \usepackage{ctex}
+#+LATEX_HEADER: \usepackage{metalogo}
 #+macro: sn @@hugo:{{< sidenote >}}@@ $1 @@hugo:{{< /sidenote >}}@@
 #+macro: ru @@html:<ruby>$1<rt>$2</rt></ruby>@@
 #+macro: bb @@html:<span style="background-color: black">$1</span>@@
@@ -311,7 +313,7 @@ Codex 等寫代碼的 AI 應該相當擅長前端。尤其是，它讀過的博�
 Codex 等寫代碼的 AI 應該相當擅長前端。尤其是，它讀過的博客代碼應該比我們看得多得多。
 發揮一點樸素的美感，給自己的前端寫箇個人主題吧！這比 Wordpress 的拖標籤爽快多了。
 ** GitHub：部署托管个人网页
-* TODO Google Calendar + Thunderbird：大學生課表與工作安排入門
+* TODO Google Calendar + Thunderuird：大學生課表與工作安排入門
 :PROPERTIES:
 :EXPORT_FILE_NAME: calendar-tutorial
 :END:
@@ -508,7 +510,7 @@ Codex 等寫代碼的 AI 應該相當擅長前端。尤其是，它讀過的博�
 或是[[https://linux.do/t/topic/1058730][L站的翻譯]]。
 這裏只講一些個人的具體操作。
 
-越獄與閱讀器的固件版本相關：低於 5.18.1 版本可以用 ~WinterBreak~ 越獄，
+越獄與閱讀器的固件版本相關：低於 5.18.1 版本可以用 ~Winterureak~ 越獄，
 而再高一點點則需要 [[https://kindlemodding.org/jailbreaking/AdBreak/][AdBreak]] 。注意查看固件版本高低以選擇破解方式。
 就以我的 Kindle Paperwhite 4 爲例，你需要一個 *不在中國* 的亞馬遜賬號，
 因爲他們的電子書商場已經退出中國，不會給你推薦對應的廣告。
@@ -1295,14 +1297,9 @@ Markov 性表明了概率分布的簡單遞推關系，不難求出：
 :ID:       b61f8b16-6d9f-4e1f-a25d-d28cc4422244
 :END:
 #+begin_src toml :front_matter_extra t
-  kicker = ""
+  kicker = "It's V /period/, damn it!"
   hero = "ox-hugo/_20260213-093151screenshot.png"
 #+end_src
-
-
-#+begin_quote
-It's V /period/, damn it!
-#+end_quote
 
 ** Test NC
 *** 题目描述
@@ -1336,12 +1333,16 @@ PWN方向题目约定俗成的内容
 :PROPERTIES:
 :ID:       a15f19ef-644b-4ff1-869d-d95550e31a14
 :END:
+#+begin_quote
+TLDR: RSA Coppersmith 攻击 + 古典 Vigenère 密码
+#+end_quote
 该题更简单的做法是，注意到文本里面有 ~Hmnknèdi~ 的字符 ~è~ ，
 大概可以猜到这个单词表示维吉尼亚（Vigenère）。
 因此，用该已知明文对着密文薅，就能碰出密文的 Key： ~AMEHG~ 。
 这直接跳过了更难的 RSA 攻击。
 {{{sn(遇到这种古典密码的题目，请相信 [[https://dcode.fr][dcode.fr]] 。)}}}
 
+#+name: Classic-flag.txt
 #+begin_example
 Aba Agnyjxxi xkinim yty rjv btzzpmkh wa Ookzpxlq; aw vue xlqmf hunjakhc cz 1553 tb sbq Awzfusq Fcandm Vmlwhmfs Edfxsvn, sql ls qmk qzgqv denqj Yhaqfare due to his 1586 improvements, leaving Bellaso wrongly credited for three centuries.  <br>It used a key to cycle through 26 Caesar alphabets like a deck of cards, earning it the title of "the unbreakable cipher."  <br>In the 19th century, Babbage exposed its periodic weakness, delivering a fatal blow that ended its two-century-long myth.  <br>anyway,I hope you would like classical cryptography。This is your flag:VIDAR{The Collision of the New and the Old}
 #+end_example
@@ -1351,6 +1352,7 @@ Aba Agnyjxxi xkinim yty rjv btzzpmkh wa Ookzpxlq; aw vue xlqmf hunjakhc cz 1553 
 该题 ~n~ 的位数约为 1024 位，而 ~p~ 还需还原 230 位，
 因为 \(230 \leq \frac{1}{4}\times 1024\) ，可以在多项式时间内还原出 ~p~ 。
  
+#+name: main.py
 #+begin_src python
 from Crypto.Util.number import *
 from secret import flag
@@ -1466,7 +1468,7 @@ class ezRSA(socketserver.StreamRequestHandler):
         q = getPrime(512)
         phi = (p - 1) * (q - 1)
         e = random.getrandbits(50)
-        while GCD(e, phi) != 1:
+        while GCD(e, phi) != 1: # (ref:e_is_an_odd)
             e = random.getrandbits(50)
 
         d = pow(e, -1, phi)
@@ -1519,7 +1521,7 @@ class ezRSA(socketserver.StreamRequestHandler):
         for i in range(len(res)):
             res[i] = res[i] ^ int.from_bytes(mask)
         for i in range(len(msg) - 1, -1, -1):
-            res[i] = res[i] ^ int.from_bytes(mask)
+            res[i] = res[i] ^ int.from_bytes(mask) # (ref:xor_before_new_mask)
             mask = os.urandom(1)
         return bytes(res)
 
@@ -1532,16 +1534,361 @@ if __name__ == "__main__":
 
 #+end_src
 *** 解题思路
-可行攻击链：先在 safe=True 阶段恢复 n,e，
-拿到 flag 密文后利用 disguise 只泄露最后 1 字节的缺陷，
-构造“256 进制分数位”恢复明文。
+#+begin_quote
+TLDR：LSB Oracle （最低有效位预言机）
+#+end_quote
 
-请求 Get flag 拿到真实密文后，利用 disguise 的缺陷“最后 1 字节不被掩盖”，
-把解密 oracle 变成“泄露明文末字节”的 oracle。
+填充 flag 为 127 B。 \(flag\in\{0,1\}^{127\times 8}\)
 
-用乘法同态查询 Dec(c_flag * (256^k)^e mod n)，
-逐轮恢复 q_k=floor(256^k*m/n) 的 256 进制数字，并收缩区间直到唯一明文，
-最后按 127 字节 PKCS#7 去 padding 提取 flag。
+1. 与服务器的每次连接，生成新的 \((n,e,d)\) 三元组。
+    \(n\in\{0,1\}^{1024}, e\in\{0,1\}^{50}\) 。
+2. 加密： \(Enc: plain \times x \rightarrow C\)
+
+   输入明文 ~plain~ 和位移量 ~x~ ，
+   输出密文 \(C=plain^{e\oplus 2^{x}}\mod n\) 。
+   {{{sn(此是位翻转预言机(Bit-flipping Oracle)，可以控制加密时用的指数的第 x 位翻转。这种攻击模型为 *故障注入* 。)}}}
+3. 解密：\(Dec:cipher \rightarrow M\)
+
+   输入密文 ~cipher~ ，
+   输出明文 \(M=cipher^{d}\mod n\) 。
+   {{{sn(此是解密预言机，在当前连接下解密任意密文。攻击模型为 *CCA 选择密文攻击*)}}}
+4. 获得Flag：输出密文 \(Secret=Flag^{e}\mod n\) 。
+   然后，设置 ~safe=False~ ，这之后的加密与解密输出需经过 ~disguise~ 函数。
+5. disguise：使用 ~os.urandom(1)~ 生成随机掩码并双向异或。
+   意思是上了一次性密码本，理论上无法还原，两个预言机就要失效。
+
+   {{{sn(在RSA中，硬核位在于最低位LSB；这里直接透出了8位最低位，方便爆破。)}}}
+   然后，注意到[[(xor_before_new_mask)][此处]]做了 *谜之正向+反向循环* ，而且是先XOR再换新的mask。结果使得最后一字节被相同的随机数XOR了两次，
+   相当于可以从解密机返回最低一字节明文。
+   {{{sn(*加密不完全，就是完全不加密；* 即使 ~safe=False~ ，仍然可以继续利用预言机。)}}}
+   最后的考点就是 LSB 预言机。
+
+只需使用本题给出的加解密预言，就能破解出本次连接的 \((n,e)\) ，最后利用 LSB 机得到Flag。
+1. 求解 \(n\) ：
+   此题可以取巧地输入负数来解出 \(n\) 。
+   一般地，我们有 GCD 同态攻击方法[fn:2]，防止因为不能输入负数而失败。
+   {{{sn(一说很多CTF脚本库用这种更通用的方法，面对 \(1<m<n\) 通用。又或者，后端用了个C++库求解RSA，不支持负数底数模幂就会爆掉。)}}}
+
+   令 \(plain := -1\) ，则 \(C=(-1)^{e\oplus 2^{x}} \mod n\) 。
+   {{{sn(我能确保 \(e\) 是奇数，因为在[[(e_is_an_odd)][这里]]，\(e\) 和 \(\phi\) 互质，而 \(\phi\) 肯定是偶数)}}}
+
+   令 \(x \neq 0\) ，则必有其指数 \(e\oplus 2^x = 1 \mod 2\) ，
+   {{{sn(也就是说，-1的指数是个奇数，乘出来也会是-1。由模运算的性质就知道 \(n -1\) 是多少。)}}}
+
+   故 \((-1)^{e\oplus 2^{x}}=-1\) ，\(\color{red}C=-1 \equiv n-1 \mod n\) 。
+   输出 \(C\) 之后，\(C+1\) 就是我们的 \(n\) 。
+
+2. 求解 \(e\) ：
+
+   更容易理解的解法是，利用解密机产生明密文对\((s,m)\) ，\(s=m^{d} \mod n\) 。
+   则 \(s^{e}=m \mod n\) 。
+
+   然后，使用位翻转机，\[e\oplus 2^{x} = \begin{cases} e+2^{x} & \text{if } e[x] = 0 \\\\ e-2^{x}   & \text{if } e[x]=1 \end{cases} \]
+   在本地同时计算 \(s^{e+2^{x}}\) 与 \(s^{e-2^{x}}\) ，然后提交 \(Enc(s,x)=s^{e\oplus 2^{x}}\) ，
+   比较后者与哪一个计算结果相同，推出 \(e[x]\) 的值。
+
+   另[fn:4]：此处不需要解密机，只用位翻转机，知道 \(e\) 是奇数也能解出 \(e\) 。
+
+3. 还原Flag：
+
+   这里我更愿从只泄露1位数据（硬核位）讲起，可以容易地推广到泄露8位的情况。
+   你现在已经计算出了 \((n,e)\) ，需要破解密文 \(C=M^{e}\mod n\)，
+   同时有 LSB 机告诉你 \(M\) 的最低一位：\(\text{leak}=M \mod 2\) 。
+
+   1) 由 RSA 的乘法同态性，\(2^{e}C\) 就是 \(2M\) 的密文，可让解密机给出 \(2M\) 的最后一位明文。
+      由余数除法，\[2M=q\cdot n+r\]
+      又由于 \(2M<2n\)，则 \(q\in\{0,1\}\) 。;
+      引入模2后，\(2M\)显然是偶数，且 \(n\) 是两质数乘积，是奇数；故 \(q\) 与 \(r\) 同奇偶。
+      {{{sn(这一步实际上计算的是 \[2M=q\cdot n+r \mod 2\]同余方程。推广到泄露8位的情况，可以计算：\[256M = q\cdot n + r \mod 256\] 有唯一解 \[q=n^{-1}r \mod 256\]由泄露的8位唯一确定商值\(q\)。)}}}
+      你又能从 LSB 机里看到 \(r\) 的最后一位推断 \(r\) 的奇偶性，于是推出 \(q\) 的实际值。
+
+   2) 同 1) ，留下的 \(r\equiv 2M \mod n\) ，可继续计算 \(2r = q_{1}\cdot n + r_{1}\) 。
+      这一步推断出 \(q_{1}\in\{0,1\}\) 的具体值。
+      更重要的是，你注意到（不一定是整数）方程
+      \[2M=q\cdot n + q_{1}\cdot\frac{n}{2} + \frac{r_{1}}{2}\]
+      同时，方程可以就余数\(r_{1}\)继续递推下去：
+      \[M=(\sum_{i=0}^{k}q_{i}\cdot\frac{n}{2^{i}})+\frac{r_{k}}{2^{k}}\]
+      右侧总是整数，计算出所有的 \(q_{i}\) 直到收敛为一整数。
+
+   #+begin_src python
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import base64
+import math
+import random
+import re
+import socket
+import time
+
+HOST = "1.116.118.188"
+PORT = 32095
+
+TOK_MENU = b"Your choice >"
+TOK_PLAINTEXT = b"plaintext"
+TOK_FLIP = b"flip"
+TOK_CIPHERTEXT = b"ciphertext"
+
+
+def is_base64_line(line: bytes) -> bool:
+    if len(line) < 4:
+        return False
+    allowed = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/="
+    return all(c in allowed for c in line)
+
+
+def strip_small_factors(g: int) -> int:
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        while g % p == 0:
+            g //= p
+    return g
+
+
+def pkcs7_unpad(data: bytes, block_size: int) -> bytes:
+    if not data or len(data) % block_size != 0:
+        raise ValueError("invalid padded data length")
+    pad_len = data[-1]
+    if pad_len < 1 or pad_len > block_size:
+        raise ValueError("invalid padding length")
+    if data[-pad_len:] != bytes([pad_len]) * pad_len:
+        raise ValueError("invalid padding bytes")
+    return data[:-pad_len]
+
+
+class EzRSAClient:
+    def __init__(self, host: str, port: int, timeout: float = 12.0):
+        self.sock = socket.create_connection((host, port), timeout=timeout)
+        self.sock.settimeout(timeout)
+        self.buf = bytearray()
+        self.recv_until(TOK_MENU)
+
+    def close(self):
+        try:
+            self.sock.close()
+        except OSError:
+            pass
+
+    def _recv_more(self):
+        chunk = self.sock.recv(4096)
+        if not chunk:
+            raise EOFError("remote closed")
+        self.buf.extend(chunk)
+
+    def recv_until(self, token: bytes) -> bytes:
+        while token not in self.buf:
+            self._recv_more()
+        idx = self.buf.index(token) + len(token)
+        out = bytes(self.buf[:idx])
+        del self.buf[:idx]
+        return out
+
+    def recv_line(self) -> bytes:
+        while b"\n" not in self.buf:
+            self._recv_more()
+        idx = self.buf.index(b"\n") + 1
+        out = bytes(self.buf[:idx])
+        del self.buf[:idx]
+        return out
+
+    def send_line(self, s: str):
+        self.sock.sendall(s.encode() + b"\n")
+
+    def recv_b64_line(self, timeout: float = 12.0) -> bytes:
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            idx_nl = self.buf.find(b"\n")
+            idx_menu = self.buf.find(TOK_MENU)
+
+            if idx_menu != -1 and (idx_nl == -1 or idx_menu < idx_nl):
+                idx = idx_menu + len(TOK_MENU)
+                del self.buf[:idx]
+                continue
+
+            if idx_nl == -1:
+                self._recv_more()
+                continue
+
+            line = self.recv_line().strip()
+            if not line:
+                continue
+            low = line.lower()
+            if (
+                b"encrypt" in low
+                or b"decrypt" in low
+                or b"get flag" in low
+                or b"choice" in low
+                or b"plaintext" in low
+                or b"flip" in low
+                or b"ciphertext" in low
+                or b"invalid format" in low
+            ):
+                continue
+            if is_base64_line(line):
+                return line
+        raise TimeoutError("timeout waiting for base64 output line")
+
+    @staticmethod
+    def b64_to_bytes(line: bytes) -> bytes:
+        return base64.b64decode(line)
+
+    @staticmethod
+    def b64_to_int(line: bytes) -> int:
+        return int.from_bytes(base64.b64decode(line), "big")
+
+    def enc_int(self, m: int, x: int) -> int:
+        self.send_line("1")
+        self.recv_until(TOK_PLAINTEXT)
+        self.send_line(str(m))
+        self.recv_until(TOK_FLIP)
+        self.send_line(str(x))
+        return self.b64_to_int(self.recv_b64_line())
+
+    def dec_bytes(self, c: int) -> bytes:
+        self.send_line("2")
+        self.recv_until(TOK_CIPHERTEXT)
+        self.send_line(str(c))
+        return self.b64_to_bytes(self.recv_b64_line())
+
+    def dec_int(self, c: int) -> int:
+        return int.from_bytes(self.dec_bytes(c), "big")
+
+    def dec_last_byte(self, c: int) -> int:
+        data = self.dec_bytes(c)
+        return data[-1]
+
+    def get_flag_cipher(self) -> int:
+        self.send_line("3")
+        return self.b64_to_int(self.recv_b64_line())
+
+
+def recover_n(sess: EzRSAClient, x_fixed: int = 0, trials: int = 18) -> int:
+    g = 0
+    for i in range(1, trials + 1):
+        m = random.randrange(1 << 120, 1 << 140)
+        c1 = sess.enc_int(m, x_fixed)
+        c2 = sess.enc_int(m * m, x_fixed)
+        delta = abs(c1 * c1 - c2)
+        g = delta if g == 0 else math.gcd(g, delta)
+        g = strip_small_factors(g)
+        if i % 4 == 0:
+            print(f"[recover_n] {i}/{trials}, gcd_bits={g.bit_length()}")
+    return g
+
+
+def recover_e(sess: EzRSAClient, n: int, bits: int = 50, max_retry: int = 10) -> int:
+    for attempt in range(1, max_retry + 1):
+        m = random.randrange(2, n - 1)
+        if math.gcd(m, n) != 1:
+            continue
+
+        s = sess.dec_int(m) % n
+        if math.gcd(s, n) != 1:
+            continue
+
+        t = s
+        e = 0
+        ok = True
+
+        for x in range(bits):
+            y = sess.enc_int(s, x) % n
+            plus = (m * t) % n
+            try:
+                inv_t = pow(t, -1, n)
+            except ValueError:
+                ok = False
+                break
+            minus = (m * inv_t) % n
+
+            if y == plus:
+                pass
+            elif y == minus:
+                e |= 1 << x
+            else:
+                ok = False
+                break
+
+            t = (t * t) % n
+
+        if ok:
+            print(f"[recover_e] success on attempt {attempt}")
+            return e
+
+    raise RuntimeError("recover_e failed after retries")
+
+
+def recover_plain_from_last_byte_oracle(
+    sess: EzRSAClient, n: int, e: int, c_flag: int, max_rounds: int = 200
+) -> int:
+    inv_n_256 = pow(n % 256, -1, 256)
+    mul = pow(256, e, n)
+
+    c_cur = c_flag
+    q = 0
+    low, high = 0, n - 1
+
+    for k in range(1, max_rounds + 1):
+        c_cur = (c_cur * mul) % n
+        leak = sess.dec_last_byte(c_cur)
+
+        # q_k = floor(256^k * m / n), this recovers its base-256 digit stream.
+        digit = (-leak * inv_n_256) % 256
+        q = q * 256 + digit
+
+        scale = 256**k
+        cur_low = (n * q + scale - 1) // scale
+        cur_high = (n * (q + 1) - 1) // scale
+
+        if cur_low > low:
+            low = cur_low
+        if cur_high < high:
+            high = cur_high
+
+        if k % 8 == 0 or low == high:
+            width = high - low
+            print(f"[oracle] round={k}, interval_width={width}")
+
+        if low == high:
+            return low
+
+    raise RuntimeError("message not uniquely recovered within max_rounds")
+
+
+def decode_flag(m: int) -> str:
+    msg = m.to_bytes(127, "big")
+    raw = pkcs7_unpad(msg, 127)
+    text = raw.decode(errors="replace")
+    matched = re.search(r"flag\{.*\}", text)
+    if matched:
+        return matched.group(0)
+    return text
+
+
+def main():
+    sess = EzRSAClient(HOST, PORT, timeout=15.0)
+    try:
+        print(f"[+] connected to {HOST}:{PORT}")
+
+        n = recover_n(sess, x_fixed=0, trials=18)
+        print(f"[+] recovered n bits = {n.bit_length()}")
+
+        e = recover_e(sess, n, bits=50, max_retry=15)
+        print(f"[+] recovered e = {e}")
+
+        c_flag = sess.get_flag_cipher()
+        print(f"[+] got flag ciphertext (bits={c_flag.bit_length()})")
+
+        m = recover_plain_from_last_byte_oracle(sess, n, e, c_flag, max_rounds=220)
+        flag = decode_flag(m)
+        print(f"[+] FLAG: {flag}")
+    finally:
+        sess.close()
+
+
+if __name__ == "__main__":
+    main()
+
+   #+end_src
+
 *** Flag
 ~hgame{32Rs@-1s-ST1lI_pretty_e2,r1gHt?47654e}~
 ** ezDLP
@@ -1557,7 +1904,7 @@ if __name__ == "__main__":
   from sage.all import *
   from secret import getRandomMatrix
 
-  with open('flag.txt', 'rb') as f:
+  with open('flag.txt', 'ru') as f:
       flag = pad(f.read(), AES.block_size)
 
   # Want to factor n? I've already done it! Get it yourself.
@@ -1598,11 +1945,20 @@ B \equiv A^{k}\mod q
 最后引入 Pohlig-Hellman 算法求出 K 值.
 对其中含 503-bit 大素因子的分支，
 只投影到光滑子群求 \(k \mod M\)，不直接解超大阶 DLP。
-意即，我只求
+
+意即，若 \(M\) 可分解多个大因子和小因子，分解后可用中国剩余定理组合。
+我不需求超大的因子的离散对数，而是做小因子的离散对数。
+然后，用多个方程冗余的信息量，当它们的积已经超过总的模数，就能唯一推出。
+对单个方程，使用 BSGS 算法，复杂度 \(O(\sqrt{n})\)。
+因而，只要量级在 \(10^{14}\) 以下就都可算作小因子，
+其计算量约为 \(\sqrt{10^{14}}=10^{7}\) ，可在 0.1 秒解出。
+{{{sn(保守计算，一个1GHz的CPU核每秒可以完成\(10^8\)次运算。)}}}
+最后，把模数堆到 1024bit，即 \(2^{1024}=10^{300}\) 的水平。
+
 
 具体而言，k 既是有在 \(\mathbb{F}_{p}\) 上的解，又有在 \(\mathbb{F}_{q}\) 上的解。
 加上矩阵分解出的两个特征值，为它提供了更多的方程，冗余性更大。
-这是该题可以使用 Pohlig-Hellman 算法的基础
+这是该题可以使用 Pohlig-Hellman 算法的基础。
 *** Flag
 ~hgame{1s_m@trix_d1p_rEal1y_sImpLe??}~
 ** Decision
@@ -1628,19 +1984,273 @@ B \equiv A^{k}\mod q
 ** 打好基础
 *** 题目描述
 *** 解题思路
+#+begin_example
+🐲👝🐱👁👠👮👌👞👂🐬🐽🐡👎👮🐪🐿🐾👞🐨👕🐫👤👏👟👍👉🐲👑👍👀👔👭🐩👮🐾👏🐮👑🐨🐩🐠👯👡🐮👍🐨👒🐘🐨🐮👔👍🐸🐥🐡👇🐶👝👏👱🐺👀👌🐢🐦🐦👟👂👮👝🐡🐳🐰👒👄👡🐶👤👀👴🐯🐭🐛👱👎👫🐭🐢🐫👨👭👬👌👲👧🐘🐮👊👕👊👦🐥👎👈👟🐴👈🐭🐶👭🐥🐡🐽👓🐨👝👛🐡👕🐫🐡🐽👯👱👌👁👡🐫🐲🐡🐲🐟🐶👪🐭👳👌👖👲👡👈👯🐘👇🐫🐡👈🐰👕👡🐩👎👁🐳👒👡👣👨👞👞🐫👠👈🐽🐲👤🐩👎👂🐤👟🐬👤🐴👣👛👃👳🐽🐢👃👀🐨👧🐠👎🐹👓👢🐼🐳👁🐱👚🐳👭🐨👔👍🐠👥🐸🐱🐣🐸👖🐰👓🐬👄🐳👱👐👉🐢👝🐠🐤👯👀👎👥🐤👔🐨👊👊👃🐽👱🐪👱👚👍🐵🐶👎🐻👛🐤👂🐳🐾🐟🐨👢👍👥🐼👟👕👙👣🐡👣👭🐿👦🐩👂👬🐞🐢👋🐠👙🐶🐤👥👋🐲👱🐩👕🐝🐺🐯👴👍🐡🐦🐰👍🐨👋👔👤🐚🐻👐🐽👟🐴🐷👎🐴👫👀👤🐦👡🐥👡🐵🐸🐺👫👛👮👲🐬👯👌👔👙👉🐷🐺👁👅🐪👒👈👕👅🐯🐩🐝👰👚👌👂🐵🐽
+#+end_example
+图中有很多emoji，此是base100编码，解码得：
+#+begin_example
+;f:JiwUgK5F*Ww3HGg1^4mXhVR;ZVI]v2wGX7Z12)xj7V1[!17]VA.*P?fXzCIU+//hKwf*<9[Mj?mI}86$zWt6+4qvuU{p!7S^So.WQh=Q6?v.*F\1fd*^4*FxzUJj4;*;(?s6|U_{jQx!P4*Q9^j2WJ<[jlqgg4iQF;m2WK-h5m=ldL|F+LI1p)WB\kE<J:c<v1]V)nA:,A_9\5M<zYR+f)-xIWn-]1SSLFz3zcV>?WDd-K<G(1kVnEh^bl*lvHo2Ku'+T)b?-nT;z2^&C8}V*/9V1T]m#DYFh=@W=tIm/j.j>ACtdw{5xU]bR@CJN3[Q^N82&ycUK>F
+#+end_example
+此是base92编码，解码得：
+#+begin_example
+I2,2m&WS3Ref1kYdMa7yV$nTuL0#WO^VQieJQtC+UKV"0eIN%|R*%f,<>/$3>AS.7?0CfPrSZwNO;_=Eav!0lQC%TDLh1f.GVa~z:I9OGZ:U>wY/~>!@.3t3+6^W)R+H8p5d6RZ^WObkM:4z;5^*Z!Y.k7ifFBdK!(=d"IhHg7begz7aDyzdD$,4eZFf+z(F_7&ukKK;,v[VO?zFnqvzV6Q^)k[i:/`cPY(B[J.@:ObkDSo/.yio)9YY7C<hqi.ZUYnd2$<_t[OiI)C
+#+end_example
+此是 base 91编码，解码得：
+#+begin_example
+:3or^>#dFV@;SJ)@V[tsA2-DQ>&,j<@r,:&@ouJ\>&6ZK;H7O'@5Cqu@W"MJ<('>7<C]Y]:.I0^:KML%=)2nJ:2;^qAOpW^=u'9-AOfX<;DUd4;D9gZ:K:Rm<basG=Y``u<`N%3<EF-VA2/%GA5l_h@RXgRA4UN(;f5?D>#\?T<(9K#;D;c=:I]"O@8p9Q9gifC;H-7_AQ<8`@l%q";eoQ<>'a4X
+#+end_example
+此是ASCII85（base 85）编码，解码得：
+#+begin_example
+NzVsZU5PamFHbk9Kd1BXZk1yclY1cXN1ZlFrRUlGa3VibnBkTDJ3UGJUNG5rOWpBWktGNk5aeHlxZ2ZzeGRqR3FGR010OUZMVjBxY2NzVURiUWpmd1pudTZ4bEdzdHlCSnNhZTQ3TFJrR0h1OFh0aTVyMDlyRTJMeUduc3lSSkZWZzVa
+#+end_example
+此是 base 64 编码，解码得：
+#+begin_example
+75leNOjaGnOJwPWfMrrV5qsufQkEIFkubnpdL2wPbT4nk9jAZKF6NZxyqgfsxdjGqFGMt9FLV0qccsUDbQjfwZnu6xlGstyBJsae47LRkGHu8Xti5r09rE2LyGnsyRJFVg5Z
+#+end_example
+此是 base 62 编码，解码得：
+#+begin_example
+qwdppGyBigxSFkVMLq9hXT9Y3KoRWRw8vfG1ZAeR34KeX1AiVnYxv4GsT4rWmgQfrXB3L2xMH7WL6h3QJKJuN5nT1jHNrvi7SY
+#+end_example
+此是 base 58 编码，解码得：
+#+begin_example
+qwdppGyBigxSFkVMLq9hXT9Y3KoRWRw8vfG1ZAeR34KeX1AiVnYxv4GsT4rWmgQfrXB3L2xMH7WL6h3QJKJuN5nT1jHNrvi7SY
+#+end_example
+此是 base 45 编码，解码得：
+#+begin_example
+NBTWC3LFPNGDI6K7MFPXGTZRGFSF6ZRQOVXEIYKUNEYG47I=
+#+end_example
+此是 base 32 编码，解码得：
+#+begin_example
+hgame{L4y_a_sO11d_f0unDaTi0n}
+#+end_example
+你永远可以相信 [[https://www.dcode.fr/]] 为你搜索Misc题。
 *** Flag
+~hgame{L4y_a_sO11d_f0unDaTi0n}~
 ** shiori不想找女友
 *** 题目描述
 *** 解题思路
+:PROPERTIES:
+:ID:       c1a51e38-103d-43cb-a066-4ab0c1d91fa9
+:END:
+
+#+DOWNLOADED: screenshot @ 2026-02-15 19:33:05
+[[file:HGAME_2026_Writeup/_20260215-193305screenshot.png]]
+
+该题目提供了一张图，上面存在一个黑白灰点阵。
+大概可以看出，这点阵是横向排布的。所谓行优先矩阵也。
+另一个细节是，这点阵最后一排的点数只有6个，
+与前面几排的都不相同，所以这不是一个方阵。
+另外，这也是一个 PNG 图片，意味着每个像素点都是无损读取的。
+此题的目的就是要把这些点阵的内容分析出来。
+
+你可以先尝试把上面所有的点都给读到，然后数点数有多少个，
+再去把它排列为一个方阵，这是可能性最大的。
+同时，这也把图片生成的可能性降为了因数分解。
+
+
+#+DOWNLOADED: screenshot @ 2026-02-15 19:34:03
+[[file:HGAME_2026_Writeup/_20260215-193403screenshot.png]]
+由图可以看出这些黑白点本身是有规律的分布的，
+这就暗示了它可能是隐写的文本，而不是二维码。
+
+为点阵做一个 Reshape，450x59，得到压缩包密码。
+#+DOWNLOADED: screenshot @ 2026-02-15 19:32:29
+[[file:HGAME_2026_Writeup/_20260215-193229screenshot.png]]
+
+压缩包解开后，我们得到了一张 JPG 图片。
+这张图片很有意思，在 jpegview 里打开是黑的，
+在{{{ru(微软画图,mspaint.exe)}}}里则是白的。
+丢进 StegSolve 里，即可解出。
+原来这张图把alpha透明通道打满了。只需要去除alpha留下rgb即可。
+
+
+#+DOWNLOADED: screenshot @ 2026-02-15 19:41:41
+[[file:HGAME_2026_Writeup/_20260215-194141screenshot.png]]
+
+
 *** Flag
+~hgame{bec0use_lilies_are_7he_b1st}~
 ** Inverst on Matrix
 *** 题目描述
+Invest in hints 3.0全新版本!
+
+现在你有一个 25×25 的矩阵。
+
+Hint 给出的内容是：将该矩阵按 从左到右、从上到下 的顺序划分为若干个 5×5 的子矩阵，并依次给出每个子矩阵按行优先（从左到右、从上到下）扁平化后的值。
+
+例如：
+
+1 pts 的 hint 对应给出 matrix[0:5, 0:5]子矩阵扁平化后的值。
+
+2 pts 的 hint 对应给出 matrix[0:5, 5:10]子矩阵扁平化后的值。
+
+...
+
+6 pts 的 hint 对应给出 matrix[5:10, 0:5]子矩阵扁平化后的值。
+
+以此类推，直到覆盖整个 25×25 矩阵。
+
+NOTE: 解得的预期输入请使用hgame{}包裹，如预期输入为EXAMPLE，请提交hgame{EXAMPLE}。
+
+9 12 16 17 18 19 20 23 24 25 3 8 10 13 14 21 22 1 4 5 7 11 15 2 6
+
+
 *** 解题思路
+:PROPERTIES:
+:ID:       332c271b-d6bf-4444-b59e-87d57fee97f0
+:END:
+该题提供了许多零和一，即二值化的图像，他们可以组合成一张二维码点阵。
+编写以下的代码，来从这些数据中提取结果。
+
+#+begin_src python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. 这里需要你手动填入所有 Hint 的数据
+# 格式： Hint编号: "数据字符串"
+# 目前只填入了你给出的 Hint 1，其余的你需要从题目中复制过来
+data_map = {
+    1: "1 1 1 1 1 1 0 0 0 0 1 0 1 1 1 1 0 1 1 1 1 0 1 1 1",
+    2: "1 1 0 1 1 0 1 0 1 1 0 1 0 1 0 0 1 0 0 0 0 1 0 0 1",
+    3: "0 0 1 0 0 1 1 1 0 1 0 0 0 1 1 0 1 1 0 1 0 1 1 0 0",
+    4: "0 0 0 1 1 0 0 0 1 0 1 1 0 1 0 1 1 0 1 0 0 0 0 1 0",
+    5: "1 1 1 1 1 0 0 0 0 1 1 1 1 0 1 1 1 1 0 1 1 1 1 0 1",
+    6: "1 0 0 0 0 1 1 1 1 1 0 0 0 0 0 0 0 1 1 1 1 0 1 0 0",
+    7: "0 1 0 1 0 1 1 0 1 0 0 0 0 1 0 0 1 0 1 0 1 0 1 0 1",
+    8: "0 0 1 1 0 1 0 1 0 1 0 1 1 1 1 0 0 1 0 0 0 1 0 0 1",
+    9: "1 0 0 1 0 0 1 0 1 1 0 0 0 0 0 1 1 1 1 1 1 1 0 1 0",
+    10: "0 0 0 0 1 1 1 1 1 1 0 0 0 0 0 0 0 1 1 1 0 1 0 1 1",
+    11: "1 1 0 1 1 1 1 1 0 1 0 1 1 0 0 1 0 0 0 1 1 0 0 1 1",
+    12: "1 1 0 1 1 0 0 1 1 0 1 1 0 1 0 0 0 0 0 1 1 1 1 1 0",
+    13: "1 1 0 1 0 0 0 1 0 1 1 1 1 1 0 1 1 0 1 1 1 0 0 1 0",
+    14: "1 1 1 0 1 0 0 0 0 1 1 0 1 0 1 1 1 0 1 0 0 0 0 1 0",
+    15: "1 1 1 1 1 1 0 0 0 1 1 0 0 0 1 0 0 0 1 0 0 1 0 0 1",
+    16: "1 0 1 0 1 1 0 1 0 1 0 0 0 0 0 1 1 1 1 1 1 0 0 0 0",
+    17: "0 0 0 1 0 0 1 0 1 1 0 0 0 1 0 1 1 0 0 0 0 1 0 0 0",
+    18: "1 1 1 0 1 0 0 1 1 1 1 0 0 0 1 1 1 0 0 1 0 1 1 1 1",
+    19: "0 1 1 1 1 0 1 1 1 1 0 1 0 0 0 1 1 0 1 0 1 1 0 0 0",
+    20: "0 0 0 1 0 1 1 0 1 1 1 1 1 1 1 1 1 0 1 1 1 0 0 1 1",
+    21: "1 0 1 1 1 1 0 1 1 1 1 0 1 1 1 1 0 0 0 0 1 1 1 1 1",
+    22: "0 1 0 1 1 0 1 0 1 1 0 1 0 1 0 0 1 0 0 1 1 1 0 0 1",
+    23: "1 1 0 1 0 1 0 0 1 1 1 1 0 0 1 1 0 1 1 0 1 0 0 0 1",
+    24: "1 1 1 1 1 0 0 0 1 1 1 0 1 1 1 1 0 1 0 1 0 1 0 0 0",
+    25: "1 0 0 0 0 0 0 1 0 1 0 0 1 0 1 0 1 0 0 1 0 0 1 1 1"
+}
+
+def solve():
+    # 初始化 25x25 的全 0 矩阵
+    full_matrix = np.zeros((25, 25), dtype=int)
+    
+    # 检查数据是否完整
+    if len(data_map) < 25:
+        print(f"警告: 目前只填入了 {len(data_map)}/25 个块的数据，生成的二维码将不完整。")
+
+    # 遍历 1 到 25
+    for hint_id in range(1, 26):
+        if hint_id not in data_map:
+            continue
+            
+        # 获取原始字符串数据并转为列表
+        raw_str = data_map[hint_id]
+        vals = list(map(int, raw_str.strip().split()))
+        
+        # 将扁平数据转为 5x5 子矩阵
+        sub_block = np.array(vals).reshape(5, 5)
+        
+        # 计算该子块在大矩阵中的起始坐标
+        # 索引从 0 开始，所以 hint_id - 1
+        # 行索引：整除 5 (0, 0, 0, 0, 0, 1, 1...)
+        # 列索引：模 5 (0, 1, 2, 3, 4, 0, 1...)
+        row_start = ((hint_id - 1) // 5) * 5
+        col_start = ((hint_id - 1) % 5) * 5
+        
+        # 填入大矩阵
+        full_matrix[row_start : row_start+5, col_start : col_start+5] = sub_block
+
+    # 可视化输出
+    print("矩阵重组完成，正在绘制...")
+    
+    # 使用 Matplotlib 显示
+    # 二维码通常 1 是黑，0 是白，但有时 CTF 题会反色，
+    # cmap='gray' 时 0是黑, 1是白。如果扫不出来，尝试加上 _r (gray_r) 反转颜色
+    plt.figure(figsize=(5, 5))
+    plt.imshow(full_matrix, cmap='gray_r', interpolation='nearest') 
+    plt.axis('off')
+    plt.title("Reconstructed QR Code")
+    plt.show()
+
+    # 简单的控制台打印预览 (1打印为黑色块，0打印为空格)
+    for row in full_matrix:
+        line = ""
+        for val in row:
+            line += "██" if val == 1 else "  "
+        print(line)
+
+if __name__ == "__main__":
+    solve()
+#+end_src
+
+#+DOWNLOADED: screenshot @ 2026-02-15 19:45:05
+[[file:HGAME_2026_Writeup/_20260215-194505screenshot.png]]
+
+然而这个图像的构建的完成度需要你提供分数，比较心痛。
+这题可以分析一下二维码的冗余度，看看可以放掉几个子矩阵。
+比如至少左上、左下、右上的3个定位框可以去除，我们手动构建就好了。
+后续分析可能需要结合二维码的原理编写题目，
+比如用二维码的冗余度回避昂贵的子矩阵。以后再说。
 *** Flag
+~hgame{W0RTH_1T?}~
 ** [REDACTED]
 *** 题目描述
+兔兔说她对一份机密文件进行了“完美的”脱敏处理。还好你在发送之前检查了一下。
+
+提交说明： 附件中包含四段敏感字符串，格式为 `[1-4]:.+`。用下划线字符 `_` 连接去掉序号的四段字符串，包裹 `hgame{}` 后提交。例如，若四段敏感字符串分别为 `1:Example`、`2:Redacted`、`3:Secret`、`4:Strings_!`，则提交的 flag 为 `hgame{Example_Redacted_Secret_Strings_!}`。
 *** 解题思路
+:PROPERTIES:
+:ID:       cc97297d-9dec-44ce-aa75-a87c3ab07f1d
+:END:
+一份被加了黑幕的pdf，有点像Epstein文件一样，该遮的没遮掉。
+
+PDF，EPS，其源头是 PostScript 指令，专用于输出打印级别的文档。
+其特点是可读，但难以写文件，这也是印刷需求的一部分。
+也因此，如果只是加了块黑幕而没有删去其元素，实际上没有删除文字对象。
+
+
+Part 1: 简单移除黑幕，便能看到Flag的第一部分。
+#+DOWNLOADED: screenshot @ 2026-02-16 08:46:12
+[[file:HGAME_2026_Writeup/_20260216-084612screenshot.png]]
+
+Part 2: 移除黑幕，是一块 jwt token。
+其原理是 base64, 可解码出第二部分。
+
+#+DOWNLOADED: screenshot @ 2026-02-16 08:48:59
+[[file:HGAME_2026_Writeup/_20260216-084859screenshot.png]]
+
+Part 3: 图像的隐写，可以先从 PDF 里提取出图片。
+然后用 stegsolve 做简单变换，提取出秘密。
+
+#+DOWNLOADED: screenshot @ 2026-02-16 08:56:03
+[[file:HGAME_2026_Writeup/_20260216-085603screenshot.png]]
+
+Part 4: 从历史记录里找回flag。
+特别地，PDF使用增量更新[fn:3]，而非全量更新。
+一次“增量更新”通常表现为：在文件末尾 *追加* 以下结构：
+
+1. 新/被修改的对象(obj)
+2. 新的交叉引用表 ~xref~（或 xref stream）
+3. 新的 ~trailer~
+4. 新的 ~startxref~ + ~%%EOF~
+
+关键点：旧的对象和旧的 xref 并不会被物理删除，而是留在文件前半部分；
+阅读器会从最后一个 ~startxref~ 开始解析，遇到 ~trailer~ 里的 ~/Prev~ 时才会回溯到上一个版本的 xref（用于合并历史引用表）。
+
+这也是为什么“删页/删文本”在增量更新里经常只是“逻辑删除”：新的页树不再引用旧页对象，但旧页对象的字节仍然留在文件里。
+
+
+
+
 *** Flag
+~hgame{PAR4D0X_AllCl3arToPr0ceed_Sh4m1R_}~
 ** Vidar Token
 *** 题目描述
 *** 解题思路
@@ -1802,6 +2412,7 @@ I am now working on a CTF problem with the direction of Web. The name of this pr
    并且现在 AI 的性能和 token 是不可持续的，大模型的性能巅峰已经接近了，
    以前更像是企业烧投资人的钱大量补贴砸下来用的廉价 API。
    
+   {{{sn(CTF 相比于 ICPC ，出题人还可以在旧版本已有的公开漏洞里边去找出题点。这告诉我们不是让 AI 自己想怎么做，而是让 AI 在网上搜[[https://www.cve.org/][CVE]]，这就要求你有复现漏洞的意识。这种题目也十分有利于学习。)}}}
    这就像在 AI 时代写算法题一样，
    具体怎么写不重要，但知道有个复杂度更低的算法很重要。
    到最后，高手利用 AI agent 的比拼，就变成谁能挖掘最细微的考点。
@@ -1814,6 +2425,184 @@ I am now working on a CTF problem with the direction of Web. The name of this pr
 然而 AI 给你做题的好处，是它的能力已经足以写出很好的 writeup。
 你跟着懂行的人学习是最快的；因为 CTF wiki 恐怕已经年久失修，上面的东西都语焉不详。
 
+* TODO 论绘画
+:PROPERTIES:
+:EXPORT_FILE_NAME: learn-drawing
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+1. 要入门学习绘画，最重要的是 *自己先去画几幅画* 。
+   如果不去画，认知就无法增长，否则犹如学数学而不做练习题，学游泳而不下水，你永远不知道一门技术重要在哪里。
+   然而开始手绘了，就能自动认识到要怎么排线、怎么看光影、怎么做透视。
+   相信人眼会本能地告诉你这幅画是否别扭，而绘画技术就是用理论来帮助你分析并完成更自然的绘画。
+2. 很多人感觉自己不能简单入门绘画，是因为在绘画时产生了 *符号化绘画* 的问题。
+   即没有模仿所看到的景象的真实面貌，而是先在脑子里做了个抽象，把它符号化了，再把大脑里符号化的那个东西画出来。
+   这种问题在绘画入门初期，有老师带入门就很容易指出来。然而，通过引入这一概念，自己也能注意到这种问题。
+   这与凭想象绘画又不同。凭想象绘画是把脑子里的那幅图像给抽离展现出来，是右脑工作；
+   而符号绘画则是机械的把文字描述给复现出来，是左脑的工作
+
+   
+
+
+
+还是先找自己喜欢的画，多画多练技术才能上升，而不是先被一种无畏的心态给阻挡了。认为自己没有什么好逼啊，没有什么好急啊，就画不了画。其实画画更像是一种人的本能的模仿举动，只要你想画都可以画。
+
+虽然说什么都可以画，而画自己最喜欢的东西也很重要。但是更需要注意到的是，画不同的东西它的难度是不同的。比如说画那种2次元的动画其实呢，恰恰是人的脸是最难画的，其次则是人的肢体动作。这就是为什么2次元人物的脸往往我们直接给它抽象为大眼睛和线条嘴巴连鼻子都几乎看不清。因为脸果然还是很难画的。这其中的根源就是因为我们平时经常看到人脸，知道一个人的脸应该是什么样子的。而更重要的是，人类在进化过程中，自然而然地就对这种脸有一种特异感觉，会专门用来识别哺乳动物的脸，如果你画的不对称，或是有些什么细节错误，是非常容易看出来的，这就是你的容错量很低。虽然你可能的确喜欢画脸吧，但是你也只能够搞一种2次元的画法。想要真正的画脸，就必须要等你水平足够高了再来。其次则是人体的运动动作。 人可能没有见过很多运动的动作，没有仔细分析过。然而肌肉之复杂。也是人会注意到的一部分细节。
+
+那么最容易画的东西是什么呢？首先这里有两个概念，一个就是画鬼容易画人难，因为大家都没有见过鬼，但是经常见到人。而对于一种不常见的东西，你画出什么样子其实都嗯不太容易被人挑错。因此，我最最推荐的一种入门的简单画作就是画植物，画大树的根。或者这样的东西，或者是一些自然风光的石头、沙漠等等。因为现在在工业化社会就很少有人去见到过这些东西，而他们又是实在是真实存在的，是大自然的造物主给我们所做的参考。也是去描绘他们，就知道一种自然的视角下去看待物体的线条是怎么样的，而同时又不太有人会真的去仔细研究这一块，除非他们是专门搞植物学或是生态学什么的。
+
+画完植物就可以试着去画一些动物，比如画动物的头骨。头骨也的确是人类比较少看到的一种东西，但是它的细节又足够丰富，又或者是自然的动物。你可能在动物世界看到过许多，但是有没有真的理解过它的细节呢？无论如何，大象的确是比人要容易画的。而相比之下，如果你要画猫或者狗的话，因为它们与人的生态太接近了，我们的确见到过很多猫和狗，这又使得猫和狗虽然体积小，却又反而更难画了。也就是很多放出来的画，其实都是把猫当做简笔画画出来的，真正描绘出来猫的形态的反而比较少。
+
+再其次就是人类的居住地，比如说可以画一些原始的房屋、猪屋、雪洞或者是窑洞之类的。[breath]建筑有一种特点就是它的[breath]各种房顶、房屋、门窗都是有设计的，所以人类比较容易看出它哪里有不合理的地方。然而原始的建筑也比较远离现代社会，再难一点的可能就是一些现代设计的钢筋混凝土建筑，因为它的每一个棱角都是分明的，如果你画不直一下就会被看穿。
+
+说到工业品，再难一点的可能就是像苹果手机或者是电脑等等的电子产品。虽然苹果手机看上去只是一小块黑砖头，但是实际上它本身也包含着很多人类刻意设计的元素，即使是像苹果的标志这样，也是只使用圆弧构成的，而绝没有任何多余的弯折。这种设计本意是想让人感受到一种图像的自然美感，但这是一种设计出来的美感。如果你不懂它的设计，很容易就会画虎类犬。
+
+看到一些米哈游的小画师把人体画成那个样子，其实本来画人体也是挺难的一个工作，你就原谅他算了。然而真心想学好画画的呢，果然需要多投入点功夫。在人体的解剖，在人体的运动，或者是各种面部的理论上下功夫。否则的话，你就去画 Q 版人物算了，比如像那种米老鼠唐老鸭那种形态会更好一些。毕竟你看他们的手，其实都只有四根手指头，也就是五根手指的手，还是太难画了，你不能期待那些描摹原画师画作的那些小画师就能把五根手指头处理的很好。
+
+* TODO 自学资料汇总目录
+:PROPERTIES:
+:EXPORT_FILE_NAME: teach-yourself
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "马克思主义者应当认识到，任何知识都可以通过实践被加以理解和掌握。但寻找理解的材料构成重要的信息差。"
+  hero = "/ox-hugo/template.png"
+#+end_src
+
+{{{sn(讨论这个观点，自然上升到哲学的知识论问题，然而秉持这个概念或许很有帮助。你可以当它是一种基本公理云云。)}}}
+知识必然，而且能够为人所掌握，这是 /可知论/ 的一部分。
+这是来自于马经的唯物主义的一部分，
+
+
+{{{sn(可以解释为，在高质量的数据集里做搜索，能够让人减少在低质量的问答里面大海捞针，注意力被分散的可能)}}}
+你可意识到 LLM 的学习过程？它和人类的学习过程很像。
+就像微软研究院那句经典的 "[[https://arxiv.org/pdf/2306.11644][textbooks are all you need]]" 所说的。
+如果你能把高质量的数据集提供给他，
+他就能发挥明显更好的能力。
+{{{sn(*说得就是你，CSDN。*)}}}
+而人类的自学则更有门道，如果你能找到针对性的高质量的材料，
+你的学习应当是会比只看中文教材的人来得更快。
+{{{sn(中国大学教育在新千年之前10分匮乏。像一些〇工程理工教材，基本上都是大学老师自己攒的一套讲义。当然他讲得来自己的讲义，但是不便于学生自学，究其原因主要是面向教师上课讲给学生听的。)}}}
+
+以下展示一些高中级别的课程的深入学习方法。这是国家认为你必须要修的课程（ie，[[https://zh.wikipedia.org/zh-sg/%E6%99%AE%E9%80%9A%E9%AB%98%E4%B8%AD%E5%AD%A6%E4%B8%9A%E6%B0%B4%E5%B9%B3%E8%80%83%E8%AF%95][高中学考]]）。
+{{{sn(这些课程作为应试科目已经十分的深入人心。即使实际的高考学生要在文科理科方向里边选三个科目吧，但是不能否认他们在高考中的选拔人才的重要地位。)}}}
+{{{sn(这是基于全国统考的科目，京沪👴另算。)}}}
+1. 语文
+
+   语文在根基上分为语言学以及文学。
+   \[\sum_{\substack{k is odd \\ 3 | k}}\]
+   很多人诟病语文重文学而轻语言学，
+   究其原因可能是很多老师都没怎么在师范大学认真学过[[https://book.douban.com/subject/27094402/][现代汉语]]。
+   然而，真正实用的部分又在语言学，如词法句法。
+   这一度导致了很多中国人认为汉语没有语法学起来简单等等，
+   甚而滋生了许多语言学民科。
+
+   相应的，为了增加应试成分，语文科目对文学更加看重，
+   包括古诗词、古文以及现代文阅读等等。
+   当然，像日韩欧美等等外国在选拔性考试里也会考国文或{{{ru(语言艺术,Language Art)}}}，
+   然而中国的应试教育烈度远胜外国，为了选拔百万考生，足占150分的语文
+   {{{sn(请参阅[[https://www.zhihu.com/question/269469146/answer/1808740114][知乎回答1]]，[[https://www.zhihu.com/question/1971580018804130740/answer/1973757817098872184][知乎回答2]]}}}
+
+
+   
+2. 数学
+3. 英语
+4. 物理
+5. 化学
+6. 生物
+7. 历史
+8. 政治
+9. 地理
+
+
+以及一些相关的大学专业学科，虽然不是必修，但是须有对此的认知：
+10. 医学
+
+11. 经济学
+* TODO 想要做的事
+:PROPERTIES:
+:EXPORT_FILE_NAME: template
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = ""
+  hero = "/ox-hugo/template.png"
+#+end_src
+
+1. 学习语言：韩语、西班牙语、法语、俄语、
+2. 学习 CTF （最近）
+3. 学习绘画
+4. 学习医学
+5. 学习吉他
+6. 学习类型论与范畴论
+7. 学习 ACM (3年之内完成)
+8. 运动健身两小时
+9. 学习化妆打扮穿搭
+10. 学习经济学
+11. 学习社会学与哲学书
+12. 阅读文学书
+13. 学习做音乐
+14. 学习人文社科视频
+15. 经营社区账号（前置：绘画）
+
+* TODO Debug 01：Org Latex Preview 显示中文与化学式
+:PROPERTIES:
+:EXPORT_FILE_NAME: debug-01-org-latex-preview
+:ID:       678a436e-1a8c-470e-808c-b893f0a12c2f
+:END:
+#+begin_src toml :front_matter_extra t
+  kicker = "PDFLatex 坏文明，XeLatex 好文明。"
+  hero = "/ox-hugo/template.png"
+#+end_src
+
+{{{sn(XeLaTeX也即 [[file:Debug_01：Org_Latex_Preview_显示中文与化学式/_20260311-100940screenshot.png]] 不知为何Hugo的MathJax不让使用这种风格化的版本。这里贴的是XeLaTeX产生的PDF的截图。)}}}
+#+begin_quote
+由[[https://emacs-china.org/t/emacs-org-mode-inline-latex/27450/11][Emacs 中文社区]]的探究， ~org-latex-preview~ 显示中文的问题，最晚在一两年前就被解决了。
+然而，因为这是我自己探究出的答案，沾沾自喜，足以记录在此处。
+相比之下，原帖似乎有人做出了在 Windows 下做 XDV 转 SVG 的方案。
+本文包括该问题的原理详解。TL;DR： PDFLatex 对中文以及TikZ宏包等新功能的支持差，不再推荐使用。
+
+本文还给出了一个通过 XeLaTeX + ImageMagick 来渲染公式（PDF转PNG）的替代方案，原生支持中文，并允许调用其他宏包。
+#+end_quote
+
+这个故事起源于我尝试在我的 org 笔记里编写一个化学方程式。
+{{{sn(这甚至都不是因为我想处理中文的问题，接触国外老旧程序用多了，只信任 ASCII，在 Latex
+里配置中文我想都不敢想。（如果不是中文TeX社区的强大，）简单降低对 Latex 的期望标准，而如果支持了，则是意外之喜(happy accident)。)}}}
+比如 ~chemfig~ 这个宏包，它可以处理你给的表达式，然后用 ~TikZ~ 来绘制出对应的有机化学式。
+第一眼知道，这个包需要从外面导入。
+[[https://orgmode.org/manual/LaTeX-header-and-sectioning.html][org 文档]]里边所写的是，你可以在文章开头添加宏包，在该文本范围内生效。
+
+#+DOWNLOADED: screenshot @ 2026-03-11 10:03:10
+#+CAPTION: 如图所示
+[[file:Debug_01：Org_Latex_Preview_显示中文与化学式/_20260311-100310screenshot.png]]
+
+然并卵，添加了这玩意，也只能显示出挤在一团的乱码。
+为此，不得不直接编写 LaTeX，检查本地环境是否正确配置。
+其结果是，如果是用 PDF 的 XeLaTeX 是正常的，\(\LaTeX\) 则有问题。
+
 
 * Footnotes
+[fn:4] 使用位翻转预言机，以 \(plain := 2\) , \(C_{x}=2^{e\oplus 2^{x}}\mod n\)。
+   其中 \(e\in\{0,1\}^{50}\) ，则翻转位 \(x\in[0,49]\) 。
+
+   由于 \(e\) 是奇数，则我们已知 \(e\) 的第0位是1，翻转是1变作0， \(e\oplus 1 = e-1\) 。
+   令 \(x:=0\) ，则输出 \(C_{0}=2^{e-1}\) ，我们知道 \(\color{red}2^{e}=2C_{0}\) 。
+   
+
+   猜测 \(e\) 的第 \(x\) 位为0, ， \(e\oplus 2^{x}=e + 2^{x}\) 。
+
+
+   于是推测 \(\color{red}C_{pred}=2^{e+2^{x}}=2^{e}\cdot 2^{2^{x}}=2C_{0}2^{2^{x}} \mod n\) 。
+   断言 \(C_{x}=C_{pred}\) ，若相等则该位是 0, 否则该位是 1. 
+
+   爆破 1 到 49 位的 \(x\) 之后，可以还原出所有 50 位的 \(e\) 
+
+[fn:2] GCD 同态攻击：好;
+[fn:3] PDF 的设计目标之一是：可以被“追加式地”修改，而不必重写整个文件。典型场景：
+
+- 电子签名/审批：签名后追加一段修改记录，保持原始字节不变便于校验。
+- 注释、表单填写：只追加改动部分，保存快、也更安全。
+- 大文件编辑：避免全量重写带来的时间/空间成本。
+ 
+
 [fn:1] https://github.com/kepano/40-questions/blob/master/translations/zh-hans/year.md
